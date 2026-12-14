@@ -5,7 +5,7 @@ from __future__ import annotations
 import gzip
 import json
 import os
-from time import perf_counter
+from time import perf_counter, sleep
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -236,39 +236,50 @@ class SubQSavantClient:
             ],
         }
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-        req = Request(
-            f"{self.base_url}/v1/chat/completions",
-            data=body,
-            method="POST",
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-                "Accept-Encoding": "gzip",
-            },
-        )
-        t0 = perf_counter()
-        try:
-            with self._opener.open(req, timeout=self.timeout_seconds) as resp:
-                raw_bytes = resp.read(MAX_RESPONSE_BYTES + 1)
-                if len(raw_bytes) > MAX_RESPONSE_BYTES:
-                    raise RuntimeError("SubQ API response exceeded 4 MB safety cap")
-                if resp.headers.get("Content-Encoding", "").lower() == "gzip":
-                    raw_bytes = gzip.decompress(raw_bytes)
-                raw_resp = json.loads(raw_bytes.decode("utf-8"))
-        except HTTPError as exc:
-            err_bytes = exc.read(600)
-            if exc.headers and exc.headers.get("Content-Encoding", "").lower() == "gzip":
-                try:
-                    err_bytes = gzip.decompress(err_bytes)
-                except OSError:
-                    pass
-            detail = err_bytes.decode("utf-8", errors="replace")
-            exc.close()
-            raise RuntimeError(f"SubQ API HTTP {exc.code}: {detail}") from exc
-        except URLError as exc:
-            raise RuntimeError(f"SubQ API transport error: {exc.reason}") from exc
-        latency_ms = (perf_counter() - t0) * 1000.0
+        raw_resp: dict[str, object] = {}
+        latency_ms = 0.0
+        for attempt in range(3):
+            req = Request(
+                f"{self.base_url}/v1/chat/completions",
+                data=body,
+                method="POST",
+                headers={
+                    "Authorization": f"Bearer {self.api_key}",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "Accept-Encoding": "gzip",
+                },
+            )
+            t0 = perf_counter()
+            try:
+                with self._opener.open(req, timeout=self.timeout_seconds) as resp:
+                    raw_bytes = resp.read(MAX_RESPONSE_BYTES + 1)
+                    if len(raw_bytes) > MAX_RESPONSE_BYTES:
+                        raise RuntimeError("SubQ API response exceeded 4 MB safety cap")
+                    if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                        raw_bytes = gzip.decompress(raw_bytes)
+                    raw_resp = json.loads(raw_bytes.decode("utf-8"))
+                latency_ms = (perf_counter() - t0) * 1000.0
+                break
+            except HTTPError as exc:
+                err_bytes = exc.read(600)
+                if exc.headers and exc.headers.get("Content-Encoding", "").lower() == "gzip":
+                    try:
+                        err_bytes = gzip.decompress(err_bytes)
+                    except OSError:
+                        pass
+                detail = err_bytes.decode("utf-8", errors="replace")
+                exc.close()
+                if exc.code in {429, 500, 502, 503, 504} and attempt < 2:
+                    sleep(3.0 * (attempt + 1))
+                    continue
+                raise RuntimeError(f"SubQ API HTTP {exc.code}: {detail}") from exc
+            except (URLError, TimeoutError) as exc:
+                if attempt < 2:
+                    sleep(3.0 * (attempt + 1))
+                    continue
+                reason = getattr(exc, "reason", str(exc))
+                raise RuntimeError(f"SubQ API transport error: {reason}") from exc
 
         choices = raw_resp.get("choices") or []
         if not choices:

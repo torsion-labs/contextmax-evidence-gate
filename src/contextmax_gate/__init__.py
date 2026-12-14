@@ -1,4 +1,4 @@
-"""Public package exports for contextmax-evidence-gate v0.4."""
+"""Public package exports for contextmax-evidence-gate v0.5."""
 
 from contextmax_gate.audit import audit_document, audit_git_diff, extract_diff_modified_files
 from contextmax_gate.benchmark import (

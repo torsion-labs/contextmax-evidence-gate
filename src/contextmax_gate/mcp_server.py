@@ -134,7 +134,7 @@ class MCPServer:
                 result: Any = {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "contextmax-evidence-gate", "version": "0.4.0"},
+                    "serverInfo": {"name": "contextmax-evidence-gate", "version": "0.5.0"},
                 }
             elif method == "ping":
                 result = {}

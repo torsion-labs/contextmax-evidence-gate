@@ -1,4 +1,4 @@
-"""Localhost-only interactive Web Studio (127.0.0.1) for live 4M Q&A, Document Audit, PR Diff Audit, and Verified 4.15M Receipt Replay."""
+"""Localhost-only interactive Web Studio (127.0.0.1) for live 4M Q&A, Document Audit, PR Diff Audit, and Verified 4.14M Receipt Replay."""
 
 from __future__ import annotations
 
@@ -17,18 +17,22 @@ from contextmax_gate.types import AuditReport, PackedCorpus
 MAX_POST_BYTES = 1 * 1024 * 1024  # 1 MB safety cap on local UI requests
 
 RECEIPT_TITLES: dict[str, str] = {
+    "live_4m_vanilla_vs_gated_3runs.json": "4.14M Ceiling N=3 Runs: Vanilla vs Gated + Self-Repair",
     "live_python_stdlib_4m.json": "4.14M Python stdlib Source + Live Self-Repair (4.13M cached)",
-    "live_pr_diff_4m.json": "4.15M PR Git Diff Audit (100% File Coverage Gate)",
+    "live_pr_diff_4m.json": "4.14M PR Git Diff Audit (4,148,510 tok · 100% File Coverage)",
+    "live_abstention_4m.json": "4.14M Ceiling False-Premise Abstention Verification",
     "live_audit_4m.json": "4.14M Postmortem Audit (9/9 Atomic Claims)",
     "live_4hop_4m.json": "4.14M 4-Hop Start->End->Mid Needle (5 Quotes)",
-    "live_benchmark_3way_v04.json": "30-Call Live 3-Way Benchmark (RAG 7/10 vs Savant+Gate 10/10)",
+    "live_benchmark_3way_3runs.json": "108-Call N=3 Live 3-Way Benchmark (Mean & [Min-Max] Range)",
+    "live_repeatability_and_mcp.json": "5/5 Repeatability + 3/3 PR Diff R0-vs-Gated + Live MCP",
+    "live_benchmark_3way_v04.json": "30-Call v0.4 Live 3-Way Benchmark (10 Cases)",
 }
 
 STUDIO_HTML = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ContextMax Evidence Gate v0.4 · 4M Live Studio</title>
+<title>ContextMax Evidence Gate v0.5 · 4M Live Studio</title>
 <style>
 :root {
   --bg:#090d16; --panel:#111827; --panel2:#0d1320; --border:#1f2d40; --text:#e6edf7; --muted:#8b9bb4;
@@ -76,7 +80,7 @@ th{color:var(--muted);font-size:.74rem;text-transform:uppercase}
 </head>
 <body>
 <div class="top">
-  <div class="brand">ContextMax <span>Evidence Gate v0.4</span> · SubQ Savant 4M Studio</div>
+  <div class="brand">ContextMax <span>Evidence Gate v0.5</span> · SubQ Savant 4M Studio</div>
   <div class="gauge-wrap">
     <div id="gaugeText" style="font-size:.8rem;color:var(--muted)">Loading packed corpus...</div>
     <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
@@ -93,14 +97,14 @@ th{color:var(--muted);font-size:.74rem;text-transform:uppercase}
     <button class="btn" id="runBtn" onclick="runTask()">Run Live Savant 1.4 + Deterministic Gate</button>
     <button class="btn-sec" onclick="loadSample()">Load Built-in Adversarial Sample</button>
     <div class="replay-box">
-      <div style="font-size:.78rem;font-weight:700;color:var(--accent)">Verified 4.15M Live Receipts (Instant Replay · No API Key)</div>
+      <div style="font-size:.78rem;font-weight:700;color:var(--accent)">Verified 4.14M Live Receipts (Instant Replay · No API Key)</div>
       <select id="receiptSel"></select>
       <button class="btn-ok" onclick="replayReceipt()">Inspect Verified Live Receipt</button>
     </div>
     <div class="edges" id="edgesBox">Supersession Graph: checking...</div>
   </div>
   <div class="right">
-    <div id="outArea"><div style="color:var(--muted);padding:40px 0">Run a live Savant 1.4 verification or inspect a verified 4.15M-token live receipt from the left panel.</div></div>
+    <div id="outArea"><div style="color:var(--muted);padding:40px 0">Run a live Savant 1.4 verification or inspect a verified 4.14M-token live receipt from the left panel.</div></div>
   </div>
 </div>
 <script>
@@ -162,6 +166,37 @@ async function replayReceipt(){
   const r=await fetch(`/api/receipt?name=${encodeURIComponent(name)}`);
   const d=await r.json();
   if(d.error){document.getElementById('outArea').innerHTML=`<div class="card"><span class="badge REFUSED">ERROR</span> ${esc(d.error)}</div>`;return;}
+  if(d.kind==='benchmark_multi_run'){
+    const agg=d.aggregate_by_mode||{};
+    let kpiHtml='<div class="kpis">';
+    Object.keys(agg).forEach(m=>{
+      const st=agg[m];
+      kpiHtml+=`<div class="kpi"><div class="kpi-l">${esc(m)}</div><div class="kpi-v">${st.passed_mean}/${st.cases_per_run} [${st.passed_min}-${st.passed_max}]</div></div>`;
+    });
+    kpiHtml+=`<div class="kpi"><div class="kpi-l">Total Live Calls</div><div class="kpi-v">${d.total_api_calls||0} (${d.runs_count} runs)</div></div></div>`;
+    const firstRows=((d.runs||[])[0]||{}).rows||[];
+    let rowsHtml=firstRows.map(rw=>{
+      const mk=rw.passed?'PASS':'FAIL';
+      return `<tr><td><code>${esc(rw.case_id)}</code></td><td><code>${esc(rw.mode)}</code></td><td><span class="badge ${mk}">${mk}</span></td><td>${(rw.prompt_tokens||0).toLocaleString()}</td><td>${(rw.cached_tokens||0).toLocaleString()}</td><td>${esc(rw.notes)}</td></tr>`;
+    }).join('');
+    document.getElementById('outArea').innerHTML=`<div style="margin-bottom:12px;font-size:.83rem;color:var(--accent)">Multi-Run Live Benchmark (${esc(name)}) · N=${d.runs_count} Runs · ${d.cases_count} Cases</div>`+kpiHtml+`<div class="card"><table><thead><tr><th>Case (Run #1 view)</th><th>Mode</th><th>Result</th><th>Prompt Tok</th><th>Cached Tok</th><th>Notes</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+    return;
+  }
+  if(d.kind==='ceiling_vanilla_vs_gated_3runs'){
+    const kpiHtml=`<div class="kpis">
+      <div class="kpi"><div class="kpi-l">Vanilla 4.14M Passed</div><div class="kpi-v">${d.vanilla_passed_count}/${d.total_runs}</div></div>
+      <div class="kpi"><div class="kpi-l">Gated 4.14M Passed</div><div class="kpi-v">${d.gated_passed_count}/${d.total_runs}</div></div>
+      <div class="kpi"><div class="kpi-l">Corpus Packed</div><div class="kpi-v">${(d.corpus_docs||0).toLocaleString()} files</div></div>
+      <div class="kpi"><div class="kpi-l">Est. Window</div><div class="kpi-v">${(d.corpus_estimated_tokens||0).toLocaleString()}</div></div>
+    </div>`;
+    const cards=(d.runs||[]).map(r=>`<div class="card"><strong>Run #${r.run_index}</strong> · Vanilla: <span class="badge ${r.vanilla.passed?'PASS':'FAIL'}">${r.vanilla.passed?'PASS':'FAIL'}</span> (${esc(r.vanilla.notes)}) | Gated: <span class="badge ${r.gated.passed?'PASS':'FAIL'}">${r.gated.passed?'PASS':'FAIL'}</span> (repairs=${r.gated.repairs}, cached=${(r.gated.usage?.cached_tokens||0).toLocaleString()})</div>`).join('');
+    document.getElementById('outArea').innerHTML=`<div style="margin-bottom:12px;font-size:.83rem;color:var(--accent)">4.14M Ceiling N=${d.total_runs} Comparison (${esc(name)})</div>`+kpiHtml+cards;
+    return;
+  }
+  if(d.kind==='ceiling_abstention_4m'||d.kind==='repeatability_and_mcp'){
+    document.getElementById('outArea').innerHTML=`<div style="margin-bottom:12px;font-size:.83rem;color:var(--accent)">Verified Live Receipt (${esc(name)})</div><div class="card"><pre class="src" style="max-height:580px">${esc(JSON.stringify(d,null,2))}</pre></div>`;
+    return;
+  }
   if(d.kind==='benchmark'){
     const s=d.summary_by_mode||{};
     const modes=Object.keys(s);
@@ -248,7 +283,9 @@ def list_verified_receipts(receipts_dir: Path | None) -> list[dict[str, str]]:
     out: list[dict[str, str]] = []
     # Preferred showcase order first, followed by any additional *.json receipts
     ordered_names = list(RECEIPT_TITLES.keys()) + sorted(
-        p.name for p in receipts_dir.glob("*.json") if p.name not in RECEIPT_TITLES
+        p.name
+        for p in receipts_dir.glob("*.json")
+        if p.name not in RECEIPT_TITLES and not p.name.startswith("corpus_manifest_")
     )
     for fname in ordered_names:
         fpath = (receipts_dir / fname).resolve()

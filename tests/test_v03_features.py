@@ -208,7 +208,7 @@ def test_mcp_server_jsonrpc_lifecycle() -> None:
 
     responses = [json.loads(line) for line in out_buf.getvalue().splitlines() if line.strip()]
     assert len(responses) == 4  # notification produced no response
-    assert responses[0]["result"]["serverInfo"]["version"] == "0.4.0"
+    assert responses[0]["result"]["serverInfo"]["version"] == "0.5.0"
     tool_names = [t["name"] for t in responses[1]["result"]["tools"]]
     assert "contextmax_audit_diff" in tool_names
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contextmax-evidence-gate"
-version = "0.4.0"
+version = "0.5.0"
 description = "Full-corpus 4M-token reasoning with SubQ Savant, verified quote-by-quote by a deterministic Evidence Gate that is allowed to say no."
 readme = "README.md"
 license = {text = "MIT"}

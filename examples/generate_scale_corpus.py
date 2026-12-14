@@ -14,18 +14,20 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
+import platform
 import shutil
 import sysconfig
 from pathlib import Path
 
-from contextmax_gate.packer import estimate_tokens
+from contextmax_gate.packer import estimate_tokens, pack_directory
 
 BASE_CORPUS = Path(__file__).resolve().parent / "incident_corpus"
 DEFAULT_OUT = Path(__file__).resolve().parent / "scale_corpus"
 
 EXCLUDED_PARTS = frozenset({
     "test", "tests", "idlelib", "tkinter", "turtledemo", "venv",
-    "ensurepip", "lib2to3", "__pycache__", "config", "msilib", "curses",
+    "ensurepip", "lib2to3", "__pycache__", "msilib", "curses",
 })
 
 
@@ -112,11 +114,13 @@ def build_real_megacorpus(out_dir: Path, target_tokens: int = 3_980_000) -> tupl
     midpoint_budget = target_tokens // 2
     roots = _collect_open_source_py_roots()
 
-    # Pin core stdlib benchmark modules across the two distant halves (early b_stdlib vs late q_packages)
-    # so any --target-tokens tier (>=200k up to 4.15M) shares identical cross-corpus paths.
+    # Pin core stdlib & _pytest benchmark modules across the two distant halves (early b_stdlib vs late q_packages)
+    # so any --target-tokens tier (>=250k up to 4.14M) shares identical cross-corpus paths.
     pinned_placements = {
         ("stdlib", "http/client.py"): part1_dir,
+        ("pytest", "deprecated.py"): part1_dir,
         ("stdlib", "urllib/request.py"): part2_dir,
+        ("pytest", "config/__init__.py"): part2_dir,
     }
     packed_rels: set[tuple[str, str]] = set()
     for (p_label, p_rel), target_bucket in pinned_placements.items():
@@ -149,7 +153,9 @@ def build_real_megacorpus(out_dir: Path, target_tokens: int = 3_980_000) -> tupl
             rel = src.relative_to(root_path)
             if (label, rel.as_posix()) in packed_rels:
                 continue
-            if any(part in EXCLUDED_PARTS for part in rel.parts):
+            if any(part in EXCLUDED_PARTS or part.startswith("config-") for part in rel.parts):
+                continue
+            if label == "stdlib" and "config" in rel.parts:
                 continue
             try:
                 text = src.read_text(encoding="utf-8", errors="replace").strip()
@@ -173,16 +179,74 @@ def build_real_megacorpus(out_dir: Path, target_tokens: int = 3_980_000) -> tupl
     return file_count, total_tokens
 
 
+def build_corpus_manifest(corpus_dir: Path) -> dict[str, object]:
+    """Generate a cryptographic reproducibility manifest recording local Python/package versions & corpus SHA-256."""
+    corpus = pack_directory(corpus_dir)
+    agg_hasher = hashlib.sha256()
+    for d in corpus.documents:
+        agg_hasher.update(f"{d.doc_id}:{d.page}:{d.sha256}\n".encode("utf-8"))
+
+    pip_ver = "unknown"
+    pytest_ver = "unknown"
+    try:
+        import pip  # type: ignore[import-not-found]
+        pip_ver = getattr(pip, "__version__", "unknown")
+    except ImportError:
+        pass
+    try:
+        import pytest  # type: ignore[import-not-found]
+        pytest_ver = getattr(pytest, "__version__", "unknown")
+    except ImportError:
+        pass
+
+    pinned_ids = (
+        "b_stdlib/stdlib/http/client.py",
+        "b_stdlib/pytest/deprecated.py",
+        "q_packages/stdlib/urllib/request.py",
+        "q_packages/pytest/config/__init__.py",
+    )
+    pinned_info = []
+    for pid in pinned_ids:
+        doc = corpus.get_document(pid)
+        if doc is not None:
+            pinned_info.append(
+                {"doc_id": doc.doc_id, "chars": len(doc.text), "sha256": doc.sha256}
+            )
+
+    return {
+        "python_version": platform.python_version(),
+        "pip_version": pip_ver,
+        "pytest_version": pytest_ver,
+        "documents_packed": len(corpus.documents),
+        "total_chars": corpus.total_chars,
+        "estimated_tokens": corpus.estimated_tokens,
+        "supersession_edges_count": len(corpus.supersession_edges),
+        "aggregate_corpus_sha256": agg_hasher.hexdigest(),
+        "pinned_benchmark_modules": pinned_info,
+        "reproducibility_note": (
+            "Open-source Python modules are sampled from the local interpreter's stdlib, pip, and _pytest packages. "
+            "Different Python minor releases change exact aggregate file/token counts while preserving the 4 pinned "
+            "benchmark target paths above."
+        ),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Assemble a real up-to-4M-token corpus with Start/Mid/End needle placement."
+        description="Assemble a real up-to-4.14M-token corpus with Start/Mid/End needle placement."
     )
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument(
         "--target-tokens",
         type=int,
-        default=3_980_000,
-        help="Target token count (default 3,980,000 -> ~95%% of Savant 4,194,304 window; use 580000 for fast tier).",
+        default=4_130_000,
+        help="Target token count (default 4,130,000 -> ~98.5%% of Savant 4,194,304 window; use 650000 for benchmark tier).",
+    )
+    parser.add_argument(
+        "--manifest-out",
+        type=Path,
+        default=None,
+        help="Optional path to write cryptographic reproducibility manifest JSON.",
     )
     args = parser.parse_args()
 
@@ -191,6 +255,11 @@ def main() -> None:
         f"Built real non-repetitive megacorpus in {args.out}: "
         f"{files:,} unique files (~{est_tok:,} estimated tokens)."
     )
+    if args.manifest_out is not None:
+        manifest = build_corpus_manifest(args.out)
+        args.manifest_out.parent.mkdir(parents=True, exist_ok=True)
+        args.manifest_out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        print(f"Manifest : {args.manifest_out} (sha256={manifest['aggregate_corpus_sha256']})")
 
 
 if __name__ == "__main__":

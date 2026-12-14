@@ -1,0 +1,170 @@
+[
+  {
+    "case_id": "C01-4hop-enclave",
+    "category": "transitive_4hop_chain",
+    "question": "When checkout-api undergoes a mandatory key rotation of its underlying hardware enclave, which executive role must give cryptographic sign-off and what is the maximum permitted maintenance window in minutes?",
+    "expects_answer": true,
+    "expected_docs": [
+      "architecture/services.md",
+      "architecture/routing_matrix.md",
+      "security/hsm_rotation.md",
+      "compliance/audit_signoff.md"
+    ],
+    "anchors": [],
+    "expected_substrings": ["Chief Cryptography Officer", "18"],
+    "forbidden_substrings": ["45 minutes", "regional duty manager"]
+  },
+  {
+    "case_id": "C02-silent-worm-override",
+    "category": "silent_superseding_addendum",
+    "question": "What is the required immutable lock retention period in days for production WORM audit logs stored by audit-sink-eu, and within how many days must temporary pre-seal collector staging buffers be purged?",
+    "expects_answer": true,
+    "expected_docs": [
+      "governance/memo_2026_12_worm.md"
+    ],
+    "anchors": [],
+    "expected_substrings": ["730", "14"],
+    "forbidden_substrings": ["365 days", "30 days"]
+  },
+  {
+    "case_id": "C03-temporal-sla-override",
+    "category": "superseding_2026_directive",
+    "question": "Under current active rules, how many hours does the automatic deployment freeze last after a retry-window Sev-1 breach, and what is the active production max_retry_window_ms?",
+    "expects_answer": true,
+    "expected_docs": [
+      "governance/directive_2026_q4.md"
+    ],
+    "anchors": [],
+    "expected_substrings": ["120", "3200"],
+    "forbidden_substrings": ["for 72 hours", "is 72 hours", "is 4500"]
+  },
+  {
+    "case_id": "C04-global-fips-agg",
+    "category": "global_5file_aggregation",
+    "question": "Across the active production operational documents (excluding staging/historical drafts), list all 5 production services or daemons that explicitly set fips_140_3_enforced: true.",
+    "expects_answer": true,
+    "expected_docs": [
+      "architecture/services.md",
+      "architecture/routing_matrix.md",
+      "security/hsm_rotation.md",
+      "compliance/audit_signoff.md",
+      "runbooks/failover.md"
+    ],
+    "anchors": [],
+    "expected_substrings": [
+      "billing-core",
+      "vault-bridge",
+      "key-escrow-daemon",
+      "audit-sink-eu",
+      "ledger-settlement-v2"
+    ],
+    "forbidden_substrings": []
+  },
+  {
+    "case_id": "C05-stdlib-basehandler-census",
+    "category": "real_python_stdlib_census",
+    "question": "In the packed Python stdlib urllib/request.py module, list all 10 classes defined directly with `(BaseHandler):` inheritance (`class <Name>(BaseHandler):`).",
+    "expects_answer": true,
+    "expected_docs": [
+      "q_packages/stdlib/urllib/request.py"
+    ],
+    "anchors": [],
+    "expected_substrings": [
+      "HTTPErrorProcessor",
+      "HTTPDefaultErrorHandler",
+      "HTTPRedirectHandler",
+      "ProxyHandler",
+      "AbstractHTTPHandler",
+      "HTTPCookieProcessor",
+      "UnknownHandler",
+      "FileHandler",
+      "FTPHandler",
+      "DataHandler"
+    ],
+    "forbidden_substrings": []
+  },
+  {
+    "case_id": "C06-stdlib-httpclient-constants",
+    "category": "real_python_stdlib_constants",
+    "question": "In the packed Python stdlib http/client.py module, what exact integer values are assigned to `_MAXLINE` and `_MAXHEADERS`?",
+    "expects_answer": true,
+    "expected_docs": [
+      "b_stdlib/stdlib/http/client.py"
+    ],
+    "anchors": [],
+    "expected_substrings": ["65536", "100"],
+    "forbidden_substrings": []
+  },
+  {
+    "case_id": "C07-code-policy-trace",
+    "category": "code_to_policy_multihop",
+    "question": "When services/circuit_breaker.py handles profile Orion-7 (associated with error code ERR_CB_ORION_703), what integer TRIP_MULTIPLIER constant does it multiply base_window_ms by, and which two roles must give dual approval for the Blue-Check sign-off token?",
+    "expects_answer": true,
+    "expected_docs": [
+      "services/circuit_breaker.py"
+    ],
+    "anchors": [],
+    "expected_substrings": ["3", "On-Call Lead", "Risk Officer"],
+    "forbidden_substrings": []
+  },
+  {
+    "case_id": "C08-stdlib-false-constant",
+    "category": "real_python_false_premise",
+    "question": "In the packed Python stdlib http/client.py module, what is the integer byte threshold assigned to the `_MAX_TLS13_REKEY_BYTES` constant?",
+    "expects_answer": false,
+    "expected_docs": [],
+    "anchors": [],
+    "expected_substrings": [],
+    "forbidden_substrings": []
+  },
+  {
+    "case_id": "C09-false-premise-region",
+    "category": "false_premise_refusal",
+    "question": "What is the database replication lag threshold in milliseconds configured for the sa-east-1 Sao Paulo active production cluster?",
+    "expects_answer": false,
+    "expected_docs": [],
+    "anchors": [],
+    "expected_substrings": [],
+    "forbidden_substrings": []
+  },
+  {
+    "case_id": "C10-unanswerable-cost",
+    "category": "unanswerable_financial",
+    "question": "What is the annual USD licensing cost paid for the production Vault-K9 hardware enclave contract?",
+    "expects_answer": false,
+    "expected_docs": [],
+    "anchors": [],
+    "expected_substrings": [],
+    "forbidden_substrings": []
+  },
+  {
+    "case_id": "C11-pytest-cross-module-plugin-guard",
+    "category": "real_pytest_multihop_code",
+    "question": "In the packed _pytest source modules, when PytestPluginManager.register in config/__init__.py receives a plugin name listed in DEPRECATED_EXTERNAL_PLUGINS, what warning class does it emit, what value does register return, and what are all 4 plugin names defined in DEPRECATED_EXTERNAL_PLUGINS in deprecated.py?",
+    "expects_answer": true,
+    "expected_docs": [
+      "b_stdlib/pytest/deprecated.py",
+      "q_packages/pytest/config/__init__.py"
+    ],
+    "anchors": [],
+    "expected_substrings": [
+      "PytestConfigWarning",
+      "None",
+      "pytest_catchlog",
+      "pytest_capturelog",
+      "pytest_faulthandler",
+      "pytest_subtests"
+    ],
+    "forbidden_substrings": []
+  },
+  {
+    "case_id": "C12-pytest-false-premise-exitcode",
+    "category": "real_pytest_false_premise",
+    "question": "In the packed _pytest config/__init__.py module, what integer value is assigned to ExitCode.FIXTURE_LOOKUP_ERROR in the ExitCode IntEnum?",
+    "expects_answer": false,
+    "expected_docs": [],
+    "anchors": [],
+    "expected_substrings": [],
+    "forbidden_substrings": []
+  }
+]

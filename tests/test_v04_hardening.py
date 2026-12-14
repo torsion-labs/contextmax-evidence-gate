@@ -253,10 +253,11 @@ class _ThreeWayEngineStub:
 
 
 def test_fair_3way_llm_benchmark_allows_rag_abstention_and_checks_zero_leakage_cases() -> None:
-    scale_cases_raw = json.loads((ROOT / "examples" / "cases_scale_10.json").read_text(encoding="utf-8"))
-    assert len(scale_cases_raw) == 10
-    for item in scale_cases_raw:
-        assert item.get("anchors") == []
+    for fname, expected_min in (("cases_scale_10.json", 10), ("cases_scale_12.json", 12)):
+        scale_cases_raw = json.loads((ROOT / "examples" / fname).read_text(encoding="utf-8"))
+        assert len(scale_cases_raw) >= expected_min
+        for item in scale_cases_raw:
+            assert item.get("anchors") == []
 
     corpus = pack_directory(CORPUS_DIR)
     cases = (
