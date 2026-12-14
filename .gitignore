@@ -1,0 +1,15 @@
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.venv/
+venv/
+benchmarks/results/*.live.json
+examples/scale_corpus/
+examples/scale_corpus_*/
+examples/live_*.html
