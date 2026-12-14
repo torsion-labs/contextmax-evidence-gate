@@ -1,0 +1,5 @@
+{
+  "circuit_breaker_profile": "Orion-7",
+  "max_retry_window_ms": 4500,
+  "deployment_freeze_hours_on_sev1": 72
+}
