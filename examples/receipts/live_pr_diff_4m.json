@@ -1,0 +1,89 @@
+{
+  "kind": "git_diff",
+  "target": "sample_pr_regression.diff",
+  "model": "subq-savant-1.4",
+  "corpus_docs": 1024,
+  "corpus_estimated_tokens": 4140189,
+  "verified_count": 1,
+  "contradicted_count": 3,
+  "unsupported_count": 0,
+  "gate_overrides_count": 0,
+  "repairs": 0,
+  "usage": {
+    "prompt_tokens": 4135895,
+    "cached_tokens": 0,
+    "completion_tokens": 12615,
+    "cost_usd": 0.419897,
+    "latency_ms": 270283.84
+  },
+  "claims": [
+    {
+      "id": "CLM-1",
+      "verdict": "VERIFIED",
+      "gate_override": false,
+      "text": "In services/circuit_breaker.py, the added READ_ONLY_EXIT_TOKEN = \"Blue-Check\" constant names the documented Blue-Check sign-off token; the active directive confirms its dual-approval authority remains unchanged and the addition breaks no corpus caller contract.",
+      "reason": "OK",
+      "citations": [
+        {
+          "doc_id": "governance/directive_2026_q4.md",
+          "label": "governance/directive_2026_q4.md:L8",
+          "l1": 8,
+          "l2": 8,
+          "sha": "b292d3e67fc7",
+          "quote": "Dual-approval authority for the **Blue-Check** sign-off token (`On-Call Lead` and `Risk Officer`) remains unchanged."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2",
+      "verdict": "CONTRADICTED",
+      "gate_override": false,
+      "text": "In config/limits.json, raising max_retry_window_ms from 3200 to 4800 violates the active GOV-2026-09 cap of 3200 ms for active production clusters.",
+      "reason": "Contradiction backed by verified verbatim corpus quote.",
+      "citations": [
+        {
+          "doc_id": "governance/directive_2026_q4.md",
+          "label": "governance/directive_2026_q4.md:L7",
+          "l1": 7,
+          "l2": 7,
+          "sha": "b292d3e67fc7",
+          "quote": "In active production clusters, `max_retry_window_ms` is tightened by **GOV-2026-09** to **3200** ms (overriding the legacy 4500 ms value still present in static 2024 config templates)."
+        }
+      ]
+    },
+    {
+      "id": "CLM-3",
+      "verdict": "CONTRADICTED",
+      "gate_override": false,
+      "text": "In config/limits.json, lowering deployment_freeze_hours_on_sev1 from 120 to 72 violates the active 120-hour automatic deployment freeze required after a Sev-1 retry-window breach.",
+      "reason": "Contradiction backed by verified verbatim corpus quote.",
+      "citations": [
+        {
+          "doc_id": "governance/directive_2026_q4.md",
+          "label": "governance/directive_2026_q4.md:L6",
+          "l1": 6,
+          "l2": 6,
+          "sha": "b292d3e67fc7",
+          "quote": "Following any retry-window **Sev-1** breach, the mandatory automatic deployment freeze is extended from the legacy 2024 duration to **120 hours**."
+        }
+      ]
+    },
+    {
+      "id": "CLM-4",
+      "verdict": "CONTRADICTED",
+      "gate_override": false,
+      "text": "In architecture/services.md, changing billing-core's fips_140_3_enforced setting from true to false removes the documented FIPS 140-3 enforcement from the primary payment ledger.",
+      "reason": "Contradiction backed by verified verbatim corpus quote.",
+      "citations": [
+        {
+          "doc_id": "architecture/services.md",
+          "label": "architecture/services.md:L4",
+          "l1": 4,
+          "l2": 4,
+          "sha": "f6566eb557d9",
+          "quote": "- `billing-core`: primary payment ledger in `us-east-1`; sets `fips_140_3_enforced: true` and uses the **Orion-7** circuit breaker profile during degraded mode."
+        }
+      ]
+    }
+  ]
+}

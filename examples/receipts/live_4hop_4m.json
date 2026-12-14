@@ -1,0 +1,61 @@
+{
+  "kind": "ask",
+  "question": "When checkout-api undergoes a mandatory key rotation of its underlying hardware enclave, which executive role must give cryptographic sign-off and what is the maximum permitted maintenance window in minutes?",
+  "model": "subq-savant-1.4",
+  "corpus_docs": 1022,
+  "corpus_estimated_tokens": 4139705,
+  "status": "VERIFIED",
+  "answered": true,
+  "answer": "Chief Cryptography Officer; 18 minutes.",
+  "explanation": "All gate checks passed (provenance + line span + supersession graph + numeric grounding + anchors).",
+  "repairs": 0,
+  "usage": {
+    "prompt_tokens": 4134700,
+    "cached_tokens": 0,
+    "completion_tokens": 2814,
+    "cost_usd": 0.414877,
+    "latency_ms": 182450.0
+  },
+  "citations": [
+    {
+      "doc_id": "architecture/services.md",
+      "label": "architecture/services.md:L5",
+      "l1": 5,
+      "l2": 5,
+      "sha": "f6566eb557d9",
+      "quote": "`checkout-api`: stateless order orchestrator in `eu-central-1`; delegates all cryptographic session routing to `shard-router-v3`"
+    },
+    {
+      "doc_id": "architecture/routing_matrix.md",
+      "label": "architecture/routing_matrix.md:L3",
+      "l1": 3,
+      "l2": 3,
+      "sha": "62c47e5cab01",
+      "quote": "`shard-router-v3` terminates internal mTLS tunnels and binds all hardware key operations exclusively to the **Vault-K9** HSM enclave."
+    },
+    {
+      "doc_id": "security/hsm_rotation.md",
+      "label": "security/hsm_rotation.md:L3",
+      "l1": 3,
+      "l2": 3,
+      "sha": "5eb1822d8102",
+      "quote": "Every **Vault-K9** hardware enclave must undergo master key rotation every 90 calendar days under protocol **SIGMA-14**."
+    },
+    {
+      "doc_id": "compliance/audit_signoff.md",
+      "label": "compliance/audit_signoff.md:L3",
+      "l1": 3,
+      "l2": 3,
+      "sha": "a4c92da12c00",
+      "quote": "Protocol **SIGMA-14** execution requires explicit cryptographic sign-off from the **Chief Cryptography Officer** before enclave traffic is drained."
+    },
+    {
+      "doc_id": "compliance/audit_signoff.md",
+      "label": "compliance/audit_signoff.md:L4",
+      "l1": 4,
+      "l2": 4,
+      "sha": "a4c92da12c00",
+      "quote": "Maximum permitted maintenance window for any **SIGMA-14** ceremony is strictly **18 minutes**; exceeding 18 minutes triggers automatic rollback to cold standby shares."
+    }
+  ]
+}

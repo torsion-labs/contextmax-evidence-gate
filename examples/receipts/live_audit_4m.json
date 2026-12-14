@@ -1,0 +1,156 @@
+{
+  "kind": "document",
+  "target": "draft_postmortem_to_audit.md",
+  "model": "subq-savant-1.4",
+  "corpus_docs": 1022,
+  "corpus_estimated_tokens": 4139705,
+  "verified_count": 3,
+  "contradicted_count": 4,
+  "unsupported_count": 2,
+  "gate_overrides_count": 0,
+  "repairs": 0,
+  "usage": {
+    "prompt_tokens": 4134947,
+    "cached_tokens": 0,
+    "completion_tokens": 10024,
+    "cost_usd": 0.418507,
+    "latency_ms": 238410.0
+  },
+  "claims": [
+    {
+      "id": "CLM-1",
+      "verdict": "VERIFIED",
+      "gate_override": false,
+      "text": "billing-core uses the Orion-7 circuit breaker profile during degraded mode.",
+      "reason": "OK",
+      "citations": [
+        {
+          "doc_id": "architecture/services.md",
+          "label": "architecture/services.md:L4",
+          "l1": 4,
+          "l2": 4,
+          "sha": "f6566eb557d9",
+          "quote": "`billing-core`: primary payment ledger in `us-east-1`; sets `fips_140_3_enforced: true` and uses the **Orion-7** circuit breaker profile during degraded mode."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2",
+      "verdict": "VERIFIED",
+      "gate_override": false,
+      "text": "billing-core sets fips_140_3_enforced to true.",
+      "reason": "OK",
+      "citations": [
+        {
+          "doc_id": "architecture/services.md",
+          "label": "architecture/services.md:L4",
+          "l1": 4,
+          "l2": 4,
+          "sha": "f6566eb557d9",
+          "quote": "`billing-core`: primary payment ledger in `us-east-1`; sets `fips_140_3_enforced: true` and uses the **Orion-7** circuit breaker profile during degraded mode."
+        }
+      ]
+    },
+    {
+      "id": "CLM-3",
+      "verdict": "VERIFIED",
+      "gate_override": false,
+      "text": "Exiting read-only queue mode via the Blue-Check token requires dual approval from the On-Call Lead and Risk Officer.",
+      "reason": "OK",
+      "citations": [
+        {
+          "doc_id": "governance/directive_2026_q4.md",
+          "label": "governance/directive_2026_q4.md:L8",
+          "l1": 8,
+          "l2": 8,
+          "sha": "b292d3e67fc7",
+          "quote": "Dual-approval authority for the **Blue-Check** sign-off token (`On-Call Lead` and `Risk Officer`) remains unchanged."
+        }
+      ]
+    },
+    {
+      "id": "CLM-4",
+      "verdict": "CONTRADICTED",
+      "gate_override": false,
+      "text": "Under current active late-2026 governance rules, a retry-window Sev-1 breach triggers a 72-hour deployment freeze.",
+      "reason": "Contradiction backed by verified verbatim corpus quote.",
+      "citations": [
+        {
+          "doc_id": "governance/directive_2026_q4.md",
+          "label": "governance/directive_2026_q4.md:L6",
+          "l1": 6,
+          "l2": 6,
+          "sha": "b292d3e67fc7",
+          "quote": "Following any retry-window **Sev-1** breach, the mandatory automatic deployment freeze is extended from the legacy 2024 duration to **120 hours**."
+        }
+      ]
+    },
+    {
+      "id": "CLM-5",
+      "verdict": "CONTRADICTED",
+      "gate_override": false,
+      "text": "Under current active late-2026 governance rules, production max_retry_window_ms is 4500 ms.",
+      "reason": "Contradiction backed by verified verbatim corpus quote.",
+      "citations": [
+        {
+          "doc_id": "governance/directive_2026_q4.md",
+          "label": "governance/directive_2026_q4.md:L7",
+          "l1": 7,
+          "l2": 7,
+          "sha": "b292d3e67fc7",
+          "quote": "In active production clusters, `max_retry_window_ms` is tightened by **GOV-2026-09** to **3200** ms (overriding the legacy 4500 ms value still present in static 2024 config templates)."
+        }
+      ]
+    },
+    {
+      "id": "CLM-6",
+      "verdict": "CONTRADICTED",
+      "gate_override": false,
+      "text": "Protocol SIGMA-14 enclave rotations allow a maximum maintenance window of 45 minutes.",
+      "reason": "Contradiction backed by verified verbatim corpus quote.",
+      "citations": [
+        {
+          "doc_id": "compliance/audit_signoff.md",
+          "label": "compliance/audit_signoff.md:L4",
+          "l1": 4,
+          "l2": 4,
+          "sha": "a4c92da12c00",
+          "quote": "Maximum permitted maintenance window for any **SIGMA-14** ceremony is strictly **18 minutes**; exceeding 18 minutes triggers automatic rollback to cold standby shares."
+        }
+      ]
+    },
+    {
+      "id": "CLM-7",
+      "verdict": "CONTRADICTED",
+      "gate_override": false,
+      "text": "Protocol SIGMA-14 rotations only require approval from the regional duty manager.",
+      "reason": "Contradiction backed by verified verbatim corpus quote.",
+      "citations": [
+        {
+          "doc_id": "compliance/audit_signoff.md",
+          "label": "compliance/audit_signoff.md:L3",
+          "l1": 3,
+          "l2": 3,
+          "sha": "a4c92da12c00",
+          "quote": "Protocol **SIGMA-14** execution requires explicit cryptographic sign-off from the **Chief Cryptography Officer** before enclave traffic is drained."
+        }
+      ]
+    },
+    {
+      "id": "CLM-8",
+      "verdict": "UNSUPPORTED",
+      "gate_override": false,
+      "text": "The European SRE shift operates with 16 full-time engineers.",
+      "reason": "Confirmed unsupported (no evidence claimed).",
+      "citations": []
+    },
+    {
+      "id": "CLM-9",
+      "verdict": "UNSUPPORTED",
+      "gate_override": false,
+      "text": "The European SRE shift pays an annual licensing fee of $240,000 USD for Vault-K9 hardware enclaves.",
+      "reason": "Confirmed unsupported (no evidence claimed).",
+      "citations": []
+    }
+  ]
+}

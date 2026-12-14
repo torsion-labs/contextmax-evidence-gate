@@ -1,0 +1,117 @@
+{
+  "kind": "ask",
+  "question": "In the packed Python stdlib modules urllib/request.py and http/client.py, list all 10 classes defined directly with (BaseHandler): inheritance in urllib/request.py, and state the exact integer values assigned to _MAXLINE and _MAXHEADERS in http/client.py.",
+  "model": "subq-savant-1.4",
+  "corpus_docs": 1024,
+  "corpus_estimated_tokens": 4140189,
+  "status": "VERIFIED",
+  "answered": true,
+  "answer": "In urllib/request.py, the classes defined directly with `(BaseHandler)` as their base are: HTTPErrorProcessor, HTTPDefaultErrorHandler, HTTPRedirectHandler, ProxyHandler, AbstractHTTPHandler, HTTPCookieProcessor, UnknownHandler, FileHandler, FTPHandler, and DataHandler. In http/client.py, `_MAXLINE` is assigned 65536 and `_MAXHEADERS` is assigned 100.",
+  "explanation": "All gate checks passed (provenance + line span + supersession graph + numeric grounding + anchors).",
+  "repairs": 1,
+  "usage": {
+    "prompt_tokens": 8271260,
+    "cached_tokens": 4134016,
+    "completion_tokens": 10705,
+    "cost_usd": 0.460417,
+    "latency_ms": 273897.91
+  },
+  "citations": [
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L592",
+      "l1": 592,
+      "l2": 592,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class HTTPErrorProcessor(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L609",
+      "l1": 609,
+      "l2": 609,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class HTTPDefaultErrorHandler(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L613",
+      "l1": 613,
+      "l2": 613,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class HTTPRedirectHandler(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L760",
+      "l1": 760,
+      "l2": 760,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class ProxyHandler(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L1229",
+      "l1": 1229,
+      "l2": 1229,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class AbstractHTTPHandler(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L1376",
+      "l1": 1376,
+      "l2": 1376,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class HTTPCookieProcessor(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L1394",
+      "l1": 1394,
+      "l2": 1394,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class UnknownHandler(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L1452",
+      "l1": 1452,
+      "l2": 1452,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class FileHandler(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L1505",
+      "l1": 1505,
+      "l2": 1505,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class FTPHandler(BaseHandler):"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "label": "q_packages/stdlib/urllib/request.py:L1621",
+      "l1": 1621,
+      "l2": 1621,
+      "sha": "2c59e5fc8bbd",
+      "quote": "class DataHandler(BaseHandler):"
+    },
+    {
+      "doc_id": "b_stdlib/stdlib/http/client.py",
+      "label": "b_stdlib/stdlib/http/client.py:L111",
+      "l1": 111,
+      "l2": 111,
+      "sha": "ed388edf0f47",
+      "quote": "_MAXLINE = 65536"
+    },
+    {
+      "doc_id": "b_stdlib/stdlib/http/client.py",
+      "label": "b_stdlib/stdlib/http/client.py:L112",
+      "l1": 112,
+      "l2": 112,
+      "sha": "ed388edf0f47",
+      "quote": "_MAXHEADERS = 100"
+    }
+  ]
+}
