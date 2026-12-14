@@ -1,0 +1,151 @@
+{
+  "kind": "ceiling_vanilla_vs_gated_3runs",
+  "model": "subq-savant-1.4",
+  "corpus_docs": 1021,
+  "corpus_estimated_tokens": 4143043,
+  "case_id": "CEIL-4M-PYTEST-MULTIHOP",
+  "question": "In the packed _pytest source modules, when PytestPluginManager.register in config/__init__.py receives a plugin name listed in DEPRECATED_EXTERNAL_PLUGINS, what warning class does it emit, what value does register return, and what are all 4 plugin names defined in DEPRECATED_EXTERNAL_PLUGINS in deprecated.py?",
+  "vanilla_passed_count": 2,
+  "gated_passed_count": 3,
+  "total_runs": 3,
+  "runs": [
+    {
+      "run_index": 1,
+      "vanilla": {
+        "passed": false,
+        "answered": true,
+        "verified_citations": 1,
+        "rejected_citations": 1,
+        "notes": "Leaked 1 non-verbatim/hallucinated citation(s).",
+        "raw_cited_doc_ids": [
+          "q_packages/pytest/config/__init__.py",
+          "q_packages/pytest/deprecated.py"
+        ],
+        "usage": {
+          "prompt_tokens": 4135977,
+          "cached_tokens": 0,
+          "completion_tokens": 2214,
+          "cost_usd": 0.414705,
+          "latency_ms": 138218.29
+        }
+      },
+      "gated": {
+        "passed": true,
+        "status": "VERIFIED",
+        "answered": true,
+        "repairs": 0,
+        "verified_citations": 2,
+        "rejected_citations": 0,
+        "citations": [
+          "q_packages/pytest/config/__init__.py:L561-L570",
+          "b_stdlib/pytest/deprecated.py:L23-L28"
+        ],
+        "missing_docs": [],
+        "missing_substrings": [],
+        "usage": {
+          "prompt_tokens": 4136190,
+          "cached_tokens": 4136064,
+          "completion_tokens": 4231,
+          "cost_usd": 0.043489,
+          "latency_ms": 70030.65
+        }
+      }
+    },
+    {
+      "run_index": 2,
+      "vanilla": {
+        "passed": true,
+        "answered": true,
+        "verified_citations": 4,
+        "rejected_citations": 0,
+        "notes": "OK",
+        "raw_cited_doc_ids": [
+          "q_packages/pytest/config/__init__.py",
+          "q_packages/pytest/config/__init__.py",
+          "q_packages/pytest/config/__init__.py",
+          "b_stdlib/pytest/deprecated.py"
+        ],
+        "usage": {
+          "prompt_tokens": 4135977,
+          "cached_tokens": 4135936,
+          "completion_tokens": 1649,
+          "cost_usd": 0.042188,
+          "latency_ms": 43945.75
+        }
+      },
+      "gated": {
+        "passed": true,
+        "status": "VERIFIED",
+        "answered": true,
+        "repairs": 0,
+        "verified_citations": 4,
+        "rejected_citations": 0,
+        "citations": [
+          "q_packages/pytest/config/__init__.py:L561-L570",
+          "b_stdlib/pytest/deprecated.py:L23-L28",
+          "q_packages/pytest/config/__init__.py:L561-L563",
+          "q_packages/pytest/config/__init__.py:L568-L570"
+        ],
+        "missing_docs": [],
+        "missing_substrings": [],
+        "usage": {
+          "prompt_tokens": 4136190,
+          "cached_tokens": 4136064,
+          "completion_tokens": 5841,
+          "cost_usd": 0.044294,
+          "latency_ms": 87396.25
+        }
+      }
+    },
+    {
+      "run_index": 3,
+      "vanilla": {
+        "passed": true,
+        "answered": true,
+        "verified_citations": 2,
+        "rejected_citations": 0,
+        "notes": "OK",
+        "raw_cited_doc_ids": [
+          "q_packages/pytest/config/__init__.py",
+          "b_stdlib/pytest/deprecated.py"
+        ],
+        "usage": {
+          "prompt_tokens": 4135977,
+          "cached_tokens": 4135936,
+          "completion_tokens": 1190,
+          "cost_usd": 0.041958,
+          "latency_ms": 43343.64
+        }
+      },
+      "gated": {
+        "passed": true,
+        "status": "VERIFIED",
+        "answered": true,
+        "repairs": 0,
+        "verified_citations": 10,
+        "rejected_citations": 0,
+        "citations": [
+          "q_packages/pytest/config/__init__.py:L561",
+          "q_packages/pytest/config/__init__.py:L562-L563",
+          "q_packages/pytest/config/__init__.py:L564",
+          "q_packages/pytest/config/__init__.py:L565",
+          "q_packages/pytest/config/__init__.py:L569-L570",
+          "b_stdlib/pytest/deprecated.py:L23-L28",
+          "b_stdlib/pytest/deprecated.py:L24",
+          "b_stdlib/pytest/deprecated.py:L25",
+          "b_stdlib/pytest/deprecated.py:L26",
+          "b_stdlib/pytest/deprecated.py:L27"
+        ],
+        "missing_docs": [],
+        "missing_substrings": [],
+        "usage": {
+          "prompt_tokens": 4136190,
+          "cached_tokens": 4136064,
+          "completion_tokens": 9055,
+          "cost_usd": 0.045901,
+          "latency_ms": 126057.58
+        }
+      }
+    }
+  ]
+}

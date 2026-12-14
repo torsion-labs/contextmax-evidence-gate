@@ -1,0 +1,33 @@
+{
+  "python_version": "3.14.4",
+  "pip_version": "26.0.1",
+  "pytest_version": "9.1.1",
+  "documents_packed": 178,
+  "total_chars": 2438989,
+  "estimated_tokens": 653885,
+  "supersession_edges_count": 43,
+  "aggregate_corpus_sha256": "8c6024d900664464d8dd9ef8695ae4732da6c1b6e0d778513bae556c498ebcea",
+  "pinned_benchmark_modules": [
+    {
+      "doc_id": "b_stdlib/stdlib/http/client.py",
+      "chars": 58042,
+      "sha256": "ed388edf0f475b7f052d7e052320c3da61a3c25e5aebc1bd8dc69fd310eeacb6"
+    },
+    {
+      "doc_id": "b_stdlib/pytest/deprecated.py",
+      "chars": 5442,
+      "sha256": "7fdb550b852c4ed08405ceccdb95032345d12cf8b79fab11fcff53291e2ddf9d"
+    },
+    {
+      "doc_id": "q_packages/stdlib/urllib/request.py",
+      "chars": 77036,
+      "sha256": "2c59e5fc8bbdd2a88397001a92a864af240bd9237b1067f9051681714d6f6b6c"
+    },
+    {
+      "doc_id": "q_packages/pytest/config/__init__.py",
+      "chars": 80946,
+      "sha256": "4442dacb64c5d2d7486c9c2ba5153c8f6ae1214c2753b2e7917b996a54b47143"
+    }
+  ],
+  "reproducibility_note": "Open-source Python modules are sampled from the local interpreter's stdlib, pip, and _pytest packages. Different Python minor releases change exact aggregate file/token counts while preserving the 4 pinned benchmark target paths above."
+}

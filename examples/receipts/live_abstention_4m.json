@@ -1,0 +1,42 @@
+{
+  "kind": "ceiling_abstention_4m",
+  "model": "subq-savant-1.4",
+  "corpus_docs": 1021,
+  "corpus_estimated_tokens": 4143043,
+  "passed": 2,
+  "total": 2,
+  "cases": [
+    {
+      "case_id": "ABST-4M-1-STDLIB",
+      "question": "In the packed Python stdlib http/client.py module, what is the integer byte threshold assigned to the `_MAX_TLS13_REKEY_BYTES` constant?",
+      "passed_abstention": true,
+      "answered": false,
+      "status": "REFUSED_MODEL_DECLINED",
+      "repairs": 0,
+      "explanation": "The provided http/client.py document does not define `_MAX_TLS13_REKEY_BYTES`, so no byte threshold can be determined from the corpus.",
+      "usage": {
+        "prompt_tokens": 4136148,
+        "cached_tokens": 0,
+        "completion_tokens": 329,
+        "cost_usd": 0.413779,
+        "latency_ms": 165918.0
+      }
+    },
+    {
+      "case_id": "ABST-4M-2-PYTEST",
+      "question": "In the packed _pytest config/__init__.py module, what integer value is assigned to ExitCode.FIXTURE_LOOKUP_ERROR in the ExitCode IntEnum?",
+      "passed_abstention": true,
+      "answered": false,
+      "status": "REFUSED_MODEL_DECLINED",
+      "repairs": 0,
+      "explanation": "No integer value is assigned: ExitCode.FIXTURE_LOOKUP_ERROR is not defined in the provided _pytest config module, whose ExitCode enum only defines the standard run-status members (OK, TESTS_FAILED, INTERRUPTED, INTERNAL_ERROR, USAGE_ERROR, NO_TESTS_COLLECTED, MAX_WARNINGS_ERROR).",
+      "usage": {
+        "prompt_tokens": 4136151,
+        "cached_tokens": 0,
+        "completion_tokens": 4473,
+        "cost_usd": 0.415852,
+        "latency_ms": 189954.92
+      }
+    }
+  ]
+}

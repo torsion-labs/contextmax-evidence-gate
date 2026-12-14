@@ -1,0 +1,303 @@
+{
+  "kind": "repeatability_and_mcp",
+  "model": "subq-savant-1.4",
+  "corpus_docs": 178,
+  "corpus_estimated_tokens": 653885,
+  "qa_repeatability_5of5": {
+    "question": "Under current active rules, how many hours does the automatic deployment freeze last after a retry-window Sev-1 breach, and what is the active production max_retry_window_ms?",
+    "passed_count": 5,
+    "total_runs": 5,
+    "runs": [
+      {
+        "run": 1,
+        "passed": true,
+        "status": "VERIFIED",
+        "repairs": 0,
+        "citations": [
+          "governance/directive_2026_q4.md:L6",
+          "governance/directive_2026_q4.md:L7",
+          "governance/directive_2026_q4.md:L4"
+        ],
+        "usage": {
+          "prompt_tokens": 632481,
+          "cached_tokens": 0,
+          "completion_tokens": 3467,
+          "cost_usd": 0.064982,
+          "latency_ms": 48194.35
+        }
+      },
+      {
+        "run": 2,
+        "passed": true,
+        "status": "VERIFIED",
+        "repairs": 0,
+        "citations": [
+          "governance/directive_2026_q4.md:L6",
+          "governance/directive_2026_q4.md:L7",
+          "governance/directive_2026_q4.md:L4",
+          "policies/sla_escalation.md:L9"
+        ],
+        "usage": {
+          "prompt_tokens": 632481,
+          "cached_tokens": 632448,
+          "completion_tokens": 2381,
+          "cost_usd": 0.007518,
+          "latency_ms": 26801.81
+        }
+      },
+      {
+        "run": 3,
+        "passed": true,
+        "status": "VERIFIED",
+        "repairs": 0,
+        "citations": [
+          "governance/directive_2026_q4.md:L6",
+          "governance/directive_2026_q4.md:L7",
+          "governance/directive_2026_q4.md:L4"
+        ],
+        "usage": {
+          "prompt_tokens": 632481,
+          "cached_tokens": 632448,
+          "completion_tokens": 3980,
+          "cost_usd": 0.008318,
+          "latency_ms": 53123.61
+        }
+      },
+      {
+        "run": 4,
+        "passed": true,
+        "status": "VERIFIED",
+        "repairs": 0,
+        "citations": [
+          "governance/directive_2026_q4.md:L6",
+          "governance/directive_2026_q4.md:L7"
+        ],
+        "usage": {
+          "prompt_tokens": 632481,
+          "cached_tokens": 632448,
+          "completion_tokens": 2639,
+          "cost_usd": 0.007647,
+          "latency_ms": 30191.71
+        }
+      },
+      {
+        "run": 5,
+        "passed": true,
+        "status": "VERIFIED",
+        "repairs": 0,
+        "citations": [
+          "governance/directive_2026_q4.md:L6",
+          "governance/directive_2026_q4.md:L7"
+        ],
+        "usage": {
+          "prompt_tokens": 632481,
+          "cached_tokens": 632448,
+          "completion_tokens": 3983,
+          "cost_usd": 0.008319,
+          "latency_ms": 46106.04
+        }
+      }
+    ]
+  },
+  "pr_diff_650k_round0_vs_gated_3runs": {
+    "round0_clean_count": 2,
+    "gated_clean_count": 3,
+    "total_runs": 3,
+    "runs": [
+      {
+        "run": 1,
+        "round0_ungated_clean": true,
+        "round0_uncovered_files": [],
+        "round0_failed_claims": [],
+        "round0_usage": {
+          "prompt_tokens": 634287,
+          "cached_tokens": 0,
+          "completion_tokens": 7482,
+          "cost_usd": 0.06717,
+          "latency_ms": 108166.84
+        },
+        "gated_final_clean": true,
+        "gated_verified": 1,
+        "gated_contradicted": 3,
+        "gated_unsupported": 0,
+        "gated_overrides": 0,
+        "gated_repairs": 0,
+        "gated_usage": {
+          "prompt_tokens": 634287,
+          "cached_tokens": 634240,
+          "completion_tokens": 8621,
+          "cost_usd": 0.010658,
+          "latency_ms": 105933.2
+        }
+      },
+      {
+        "run": 2,
+        "round0_ungated_clean": false,
+        "round0_uncovered_files": [],
+        "round0_failed_claims": [
+          "CLM-1"
+        ],
+        "round0_usage": {
+          "prompt_tokens": 634287,
+          "cached_tokens": 634240,
+          "completion_tokens": 4239,
+          "cost_usd": 0.008467,
+          "latency_ms": 49994.0
+        },
+        "gated_final_clean": true,
+        "gated_verified": 1,
+        "gated_contradicted": 3,
+        "gated_unsupported": 0,
+        "gated_overrides": 0,
+        "gated_repairs": 0,
+        "gated_usage": {
+          "prompt_tokens": 634287,
+          "cached_tokens": 634240,
+          "completion_tokens": 8103,
+          "cost_usd": 0.010399,
+          "latency_ms": 100379.07
+        }
+      },
+      {
+        "run": 3,
+        "round0_ungated_clean": true,
+        "round0_uncovered_files": [],
+        "round0_failed_claims": [],
+        "round0_usage": {
+          "prompt_tokens": 634287,
+          "cached_tokens": 634240,
+          "completion_tokens": 6453,
+          "cost_usd": 0.009574,
+          "latency_ms": 77275.72
+        },
+        "gated_final_clean": true,
+        "gated_verified": 1,
+        "gated_contradicted": 3,
+        "gated_unsupported": 0,
+        "gated_overrides": 0,
+        "gated_repairs": 1,
+        "gated_usage": {
+          "prompt_tokens": 1268676,
+          "cached_tokens": 634240,
+          "completion_tokens": 16061,
+          "cost_usd": 0.077817,
+          "latency_ms": 197285.75
+        }
+      }
+    ]
+  },
+  "mcp_live_jsonrpc": {
+    "server_info": {
+      "name": "contextmax-evidence-gate",
+      "version": "0.5.0"
+    },
+    "tools_exposed": [
+      "contextmax_pack_info",
+      "contextmax_ask_verified",
+      "contextmax_audit_document",
+      "contextmax_audit_diff"
+    ],
+    "contextmax_ask_verified": {
+      "status": "VERIFIED",
+      "answered": true,
+      "answer": "Under the active governance amendment, the automatic deployment freeze after a retry-window Sev-1 breach lasts 120 hours, and the active production max_retry_window_ms is 3200 ms.",
+      "repairs": 0,
+      "verified_citations": [
+        {
+          "location": "governance/directive_2026_q4.md:L6",
+          "sha256": "b292d3e67fc7",
+          "exact_quote": "1. Following any retry-window **Sev-1** breach, the mandatory automatic deployment freeze is extended from the legacy 2024 duration to **120 hours**."
+        },
+        {
+          "location": "governance/directive_2026_q4.md:L7",
+          "sha256": "b292d3e67fc7",
+          "exact_quote": "2. In active production clusters, `max_retry_window_ms` is tightened by **GOV-2026-09** to **3200** ms (overriding the legacy 4500 ms value still present in static 2024 config templates)."
+        },
+        {
+          "location": "governance/directive_2026_q4.md:L4",
+          "sha256": "b292d3e67fc7",
+          "exact_quote": "**Status:** ACTIVE — Supersedes 2024 SLA & Escalation Policy (`policies/sla_escalation.md`) and legacy `config/limits.json` defaults."
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 632481,
+        "cached_tokens": 632448,
+        "cost_usd": 0.007899
+      }
+    },
+    "contextmax_audit_diff": {
+      "target": "sample_pr_regression.diff",
+      "audit_kind": "git_diff",
+      "summary": {
+        "verified": 1,
+        "contradicted": 3,
+        "unsupported": 0,
+        "gate_overrides": 0,
+        "repairs": 0
+      },
+      "claims": [
+        {
+          "claim_id": "CLM-1",
+          "statement": "In services/circuit_breaker.py, the added 'Blue-Check' token is consistent with the active governance rule that Dual-approval authority remains unchanged.",
+          "final_verdict": "VERIFIED",
+          "gate_override": false,
+          "reason": "OK",
+          "citations": [
+            {
+              "location": "governance/directive_2026_q4.md:L8",
+              "sha256": "b292d3e67fc7",
+              "exact_quote": "3. Dual-approval authority for the **Blue-Check** sign-off token (`On-Call Lead` and `Risk Officer`) remains unchanged."
+            }
+          ]
+        },
+        {
+          "claim_id": "CLM-2",
+          "statement": "In config/limits.json, the diff raises `max_retry_window_ms` above the active directive's tightened production value of 3200 ms.",
+          "final_verdict": "CONTRADICTED",
+          "gate_override": false,
+          "reason": "Contradiction backed by verified verbatim corpus quote.",
+          "citations": [
+            {
+              "location": "governance/directive_2026_q4.md:L7",
+              "sha256": "b292d3e67fc7",
+              "exact_quote": "In active production clusters, `max_retry_window_ms` is tightened by **GOV-2026-09** to **3200** ms (overriding the legacy 4500 ms value still present in static 2024 config templates)."
+            }
+          ]
+        },
+        {
+          "claim_id": "CLM-3",
+          "statement": "In config/limits.json, the diff shortens the Sev-1 deployment freeze below the active directive's mandatory 120 hours.",
+          "final_verdict": "CONTRADICTED",
+          "gate_override": false,
+          "reason": "Contradiction backed by verified verbatim corpus quote.",
+          "citations": [
+            {
+              "location": "governance/directive_2026_q4.md:L6",
+              "sha256": "b292d3e67fc7",
+              "exact_quote": "Following any retry-window **Sev-1** breach, the mandatory automatic deployment freeze is extended from the legacy 2024 duration to **120 hours**."
+            }
+          ]
+        },
+        {
+          "claim_id": "CLM-4",
+          "statement": "In architecture/services.md, the diff weakens `billing-core` enforcement of `fips_140_3_enforced`, contradicting the documented topology value of true.",
+          "final_verdict": "CONTRADICTED",
+          "gate_override": false,
+          "reason": "Contradiction backed by verified verbatim corpus quote.",
+          "citations": [
+            {
+              "location": "architecture/services.md:L4",
+              "sha256": "f6566eb557d9",
+              "exact_quote": "- `billing-core`: primary payment ledger in `us-east-1`; sets `fips_140_3_enforced: true` and uses the **Orion-7** circuit breaker profile during degraded mode."
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 634287,
+        "cached_tokens": 634240,
+        "cost_usd": 0.010056
+      }
+    }
+  }
+}
