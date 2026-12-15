@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ContextMax Evidence Gate — 4.14M Token Verification on SubQ Savant</title>
+  <meta name="description" content="Deterministic citation, line-span, numeric, and policy-supersession verification up to 4,148,510 tokens (98.91%) on SubQ Savant 1.4, with cache-hot self-repair and committed JSON receipts." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182133;
+      --border: #26324a;
+      --text: #e6edf7;
+      --muted: #93a4bf;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.12), transparent 60%), var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 15, 23, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 15px; color: var(--text);
+    }
+    .brand-tag {
+      font-family: var(--mono); font-size: 11px; padding: 2px 8px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13px; color: var(--muted); }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 54px 0 34px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 12px; color: var(--green);
+      background: var(--green-soft); border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 14px; font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.12; letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 24px; max-width: 780px; color: var(--muted); font-size: 17px;
+    }
+    .lead strong { color: var(--text); font-weight: 600; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent); color: #06101c; border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #7dd3fc; border-color: #7dd3fc; }
+
+    /* KPI Grid */
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 8px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val {
+      font-family: var(--mono); font-size: 24px; font-weight: 700;
+      margin: 6px 0 4px; color: var(--text);
+    }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 34px 0; border-top: 1px solid rgba(38, 50, 74, 0.55); }
+    h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.01em; }
+    .sec-desc { margin: 0 0 20px; color: var(--muted); font-size: 14px; max-width: 820px; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      cursor: pointer; background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 14px; font-size: 13px; font-weight: 600; font-family: var(--sans);
+      transition: all 0.12s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent-soft); color: var(--accent); border-color: var(--accent);
+    }
+
+    /* Receipt Viewer Panel */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .panel-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; letter-spacing: 0.03em;
+    }
+    .b-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .b-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.35); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .b-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 10px 18px;
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;
+    }
+    .meta-strip strong { color: var(--text); }
+    .story-box {
+      background: rgba(56, 189, 248, 0.07); border-left: 3px solid var(--accent);
+      padding: 12px 14px; border-radius: 0 8px 8px 0; margin-bottom: 16px; font-size: 14px;
+    }
+    .story-box strong { color: var(--text); }
+    .q-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px;
+    }
+    .q-box .lbl { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+
+    /* Citations & Claims */
+    .filter-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin: 14px 0 10px;
+    }
+    .filter-input {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 11px; font-size: 13px; width: 280px; max-width: 100%;
+      font-family: var(--mono);
+    }
+    .cit-list { display: grid; gap: 8px; }
+    .cit-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px;
+    }
+    .cit-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 6px; font-family: var(--mono); font-size: 12px;
+    }
+    .cit-path { color: var(--accent); font-weight: 600; }
+    .cit-sha { color: var(--muted); font-size: 11px; }
+    .cit-quote {
+      margin: 0; font-family: var(--mono); font-size: 12px; color: #d6e4f7;
+      background: #090d14; padding: 8px 10px; border-radius: 6px;
+      border: 1px solid rgba(38, 50, 74, 0.8); overflow-x: auto; white-space: pre-wrap;
+    }
+    .claim-text { margin: 6px 0 8px; font-size: 13.5px; color: var(--text); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    .num { font-family: var(--mono); white-space: nowrap; }
+    .bar-bg { width: 120px; height: 8px; background: #090d14; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Studio media */
+    .media-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .media-card img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+    .media-cap { padding: 12px 16px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+    /* Two-col grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .code-block {
+      margin: 0; background: #090d14; border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; font-family: var(--mono);
+      font-size: 12.5px; color: #d6e4f7; overflow-x: auto;
+    }
+
+    footer {
+      padding: 28px 0 44px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 12.5px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span>ContextMax Evidence Gate</span>
+        <span class="brand-tag">v0.5.0 · 4.14M Verified</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#explorer">Receipt Explorer</a>
+        <a href="#benchmark">108-Call Benchmark</a>
+        <a href="#studio">Studio Demo</a>
+        <a href="#economics">Economics &amp; Limits</a>
+        <a href="https://github.com/torsion-labs/contextmax-evidence-gate" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top:none;">
+      <div class="eyebrow">Built with SubQ Savant 1.4 · CI Green (28/28 tests) · Zero Runtime Dependencies</div>
+      <h1>Savant read 4.14M tokens.<br/>The gate caught it inventing a path 2M tokens in — and made it self-repair.</h1>
+      <p class="lead">
+        <strong>contextmax-evidence-gate</strong> wraps <code>subq-savant-1.4</code> in a deterministic verification loop:
+        SHA-256 canonical packing, verbatim <code>:Lstart-Lend</code> span matching, 1-digit numeric grounding,
+        policy-supersession enforcement, 100% PR diff coverage, and cache-hot self-repair.
+        Every number on this page maps directly to a committed JSON receipt in the repository.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#explorer">Inspect 4.14M Receipts ↓</a>
+        <a class="btn" href="https://github.com/torsion-labs/contextmax-evidence-gate" target="_blank" rel="noopener">GitHub Repository (v0.5.0) ↗</a>
+        <a class="btn" href="https://github.com/torsion-labs/contextmax-evidence-gate/tree/main/examples/receipts" target="_blank" rel="noopener">Raw JSON Receipts ↗</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Max Measured Window</div>
+          <div class="kpi-val">4,148,510 tok</div>
+          <div class="kpi-sub">98.91% of 4,194,304 ceiling · 1,024 real files</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">108-Call N=3 Benchmark</div>
+          <div class="kpi-val">12.00 / 12</div>
+          <div class="kpi-sub">36/36 Gated vs 11.67/12 Vanilla vs 8.00/12 BM25+Savant</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Warm KV-Cache at 4.14M</div>
+          <div class="kpi-val">99.997% hit</div>
+          <div class="kpi-sub">4,136,064 cached tok · $0.043/call warm vs $0.415 cold</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Ceiling Abstentions &amp; CI</div>
+          <div class="kpi-val">2/2 · 28/28</div>
+          <div class="kpi-sub">Clean false-premise refusals at 4.14M · Python 3.10–3.13</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer">
+      <h2>1. Interactive 4.14M-Token Receipt Explorer</h2>
+      <p class="sec-desc">
+        Browse the exact outputs, verbatim line-span citations, SHA-256 document hashes, token accounting, and self-repair diagnostics captured live on <code>subq-savant-1.4</code>.
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="repair" role="tab">4.14M Self-Repair (12/12 VERIFIED)</button>
+        <button class="tab-btn" data-tab="prdiff" role="tab">4.148M PR Diff Audit (98.91%)</button>
+        <button class="tab-btn" data-tab="ceiling3" role="tab">4.14M Vanilla vs Gated (N=3)</button>
+        <button class="tab-btn" data-tab="abstention" role="tab">4.14M Abstention Traps (2/2)</button>
+      </div>
+
+      <div id="tab-content" class="panel"></div>
+    </section>
+
+    <section id="benchmark">
+      <h2>2. Multi-Run 3-Way Benchmark (108 Live Calls at 652k Tokens)</h2>
+      <p class="sec-desc">
+        All three modes ran live on <code>subq-savant-1.4</code> over <code>178</code> unique files (<code>652,410</code> est. tokens: operational docs, 40 staging decoys, and real Python <code>stdlib</code>/<code>pip</code>/<code>_pytest</code> modules) across <code>N = 3</code> runs &times; <code>12</code> cases (<code>8</code> answerable + <code>4</code> false-premise traps; <code>0</code> oracle hints).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mode (subq-savant-1.4)</th>
+              <th>Mean Score (min–max, &sigma;)</th>
+              <th>Visual</th>
+              <th>Mean Cost / 12-Case Run</th>
+              <th>Mean Latency / Case</th>
+              <th>Observed Empirical Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>bm25_top8_savant_rag</strong><br/><span style="color:var(--muted);font-size:12px;">Top-8 Okapi BM25 + Savant</span></td>
+              <td class="num"><strong>8.00 / 12</strong> (8–8, 0.00)</td>
+              <td><span class="bar-bg"><span class="bar-fill" style="width:66.7%;background:var(--amber);"></span></span><span class="num">66.7%</span></td>
+              <td class="num">$0.0048</td>
+              <td class="num">7.8 s</td>
+              <td>Passed 4/4 abstentions every run; failed the same 4 structural multi-hop/census cases in all 3 runs (<code>C02</code>, <code>C04</code>, <code>C05</code>, <code>C11</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>savant_4m_vanilla</strong><br/><span style="color:var(--muted);font-size:12px;">Full-Context Ungated</span></td>
+              <td class="num"><strong>11.67 / 12</strong> (11–12, 0.58)</td>
+              <td><span class="bar-bg"><span class="bar-fill" style="width:97.2%;background:var(--accent);"></span></span><span class="num">97.2%</span></td>
+              <td class="num">$0.1369</td>
+              <td class="num">23.9 s</td>
+              <td>Resolved RAG structural blind spots, but dropped <code>security/hsm_rotation.md</code> on <code>C01</code> in Run 2 under <code>temperature=1</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>savant_4m_gated</strong><br/><span style="color:var(--muted);font-size:12px;">Full-Context + Gate + Self-Repair</span></td>
+              <td class="num" style="color:var(--green);"><strong>12.00 / 12</strong> (12–12, 0.00)</td>
+              <td><span class="bar-bg"><span class="bar-fill" style="width:100%;background:var(--green);"></span></span><span class="num">100.0%</span></td>
+              <td class="num">$0.1876</td>
+              <td class="num">38.7 s</td>
+              <td><strong>36/36 passed</strong>; caught and self-repaired <code>C02</code> live in Run 2 (<code>repairs=1</code>, <code>1,264,768</code> cached tokens).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px;font-size:12.5px;color:var(--muted);">
+        Committed receipt: <a href="https://github.com/torsion-labs/contextmax-evidence-gate/blob/main/examples/receipts/live_benchmark_3way_3runs.json" target="_blank" rel="noopener">examples/receipts/live_benchmark_3way_3runs.json ↗</a>
+        &middot; Repeatability (5/5) &amp; live stdio MCP receipt: <a href="https://github.com/torsion-labs/contextmax-evidence-gate/blob/main/examples/receipts/live_repeatability_and_mcp.json" target="_blank" rel="noopener">live_repeatability_and_mcp.json ↗</a>
+      </p>
+    </section>
+
+    <section id="studio">
+      <h2>3. Localhost Inspection Studio &amp; Quick Start</h2>
+      <p class="sec-desc">
+        Inspect every committed <code>4.14M</code> receipt offline with line-highlighted source navigation, or run the 28 deterministic unit tests with zero third-party runtime dependencies.
+      </p>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="media-card">
+          <img src="studio_4m_demo.gif" alt="ContextMax Evidence Gate 4.14M Live Studio Demo" loading="lazy" />
+          <div class="media-cap">
+            <span>Localhost Studio inspecting 4.14M verified live receipts</span>
+            <a href="studio_4m_receipt.png" target="_blank" rel="noopener">Open Retina PNG ↗</a>
+          </div>
+        </div>
+        <div>
+          <pre class="code-block"><code># 1. Run 28 deterministic offline tests (no API key required)
+git clone https://github.com/torsion-labs/contextmax-evidence-gate.git
+cd contextmax-evidence-gate
+pip install -e ".[dev]"
+pytest -v
+
+# 2. Inspect all committed 4.14M receipts offline in Web Studio
+contextmax-gate studio examples/incident_corpus --port 8765
+
+# 3. Run live PR diff audit or MCP server (stdio)
+export SUBQ_API_KEY="your_subq_api_key"
+contextmax-gate audit-diff examples/incident_corpus \
+  --diff-file examples/sample_pr_regression.diff
+contextmax-gate mcp-server --corpus-dir examples/incident_corpus</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="economics">
+      <h2>4. Latency &amp; Cost Economics · Transparent Scope</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">When to Use 4M + Gate vs. RAG</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;">
+            <li><strong style="color:var(--text);">Interactive single-file Q&amp;A:</strong> Use BM25/vector RAG (<code>~7.8 s</code>, <code>$0.0004/query</code>).</li>
+            <li><strong style="color:var(--text);">High-stakes async workflows:</strong> Cold <code>4.14M</code> prefill takes <code>2.3–4.5 min</code> (<code>$0.41–$0.46</code>), dropping to <code>43–126 s</code> and <code>$0.042–$0.046</code> (<code>~10&times;</code> cheaper) on warm KV-cache passes. Ideal for CI PR compliance gates, postmortem audits, and cross-repo architecture reviews.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 style="margin:0 0 8px;font-size:15px;">Explicit Limitations</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;">
+            <li><strong style="color:var(--text);">Provenance vs. semantic entailment:</strong> The Gate proves exact file existence, verbatim line spans, numeric/ID grounding, and supersession compliance; human/CI review still inspects highlighted spans for non-numeric prose nuance.</li>
+            <li><strong style="color:var(--text);">Benchmark scope:</strong> <code>12</code> author-written cases (&times;3 runs = 108 calls) testing known RAG vs. long-context failure modes over real Python <code>stdlib</code>/<code>_pytest</code> modules and operational docs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>ContextMax Evidence Gate (<code>v0.5.0</code>) · MIT License · <a href="https://github.com/torsion-labs/contextmax-evidence-gate" target="_blank" rel="noopener">torsion-labs/contextmax-evidence-gate</a></div>
+    <div>All metrics backed by committed JSON receipts &middot; Built for SubQ Contextmaxxing</div>
+  </footer>
+
+  <script>
+    const DATA = {
+      repair: {
+        title: "4.14M Python stdlib Query + Live Cache-Hot Self-Repair",
+        badge: { text: "VERIFIED · REPAIRS = 1", cls: "b-green" },
+        receiptUrl: "https://github.com/torsion-labs/contextmax-evidence-gate/blob/main/examples/receipts/live_python_stdlib_4m.json",
+        meta: [
+          ["Model", "subq-savant-1.4"],
+          ["Corpus", "1,024 real files (4,140,189 est. tok)"],
+          ["Prompt Tokens", "8,271,260 (2 passes x 4.136M)"],
+          ["Cached on Repair", "4,134,016 (99.96%)"],
+          ["Total Cost", "$0.4604"],
+          ["Citations", "12 / 12 VERIFIED"]
+        ],
+        story: "<strong>What the Gate caught:</strong> In Round 0, Savant answered accurately in prose but misprefixed the file path for <code>urllib/request.py</code> across distant directories (&gt;2M tokens apart; 0/10 valid paths). The Gate blocked the ungrounded output, returned the exact manifest diagnostic, and triggered a warm KV-cache self-repair (<code>4,134,016</code> cached tokens @ $0.01/M) that closed <strong>12/12 verbatim line-verified citations</strong>.",
+        question: "In the packed Python stdlib modules urllib/request.py and http/client.py, list all 10 classes defined directly with (BaseHandler): inheritance in urllib/request.py, and state the exact integer values assigned to _MAXLINE and _MAXHEADERS in http/client.py.",
+        answer: "In urllib/request.py, the classes defined directly with (BaseHandler) as their base are: HTTPErrorProcessor, HTTPDefaultErrorHandler, HTTPRedirectHandler, ProxyHandler, AbstractHTTPHandler, HTTPCookieProcessor, UnknownHandler, FileHandler, FTPHandler, and DataHandler. In http/client.py, _MAXLINE is assigned 65536 and _MAXHEADERS is assigned 100.",
+        citations: [
+          { label: "q_packages/stdlib/urllib/request.py:L592", sha: "2c59e5fc8bbd", quote: "class HTTPErrorProcessor(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L609", sha: "2c59e5fc8bbd", quote: "class HTTPDefaultErrorHandler(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L613", sha: "2c59e5fc8bbd", quote: "class HTTPRedirectHandler(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L760", sha: "2c59e5fc8bbd", quote: "class ProxyHandler(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L1229", sha: "2c59e5fc8bbd", quote: "class AbstractHTTPHandler(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L1376", sha: "2c59e5fc8bbd", quote: "class HTTPCookieProcessor(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L1394", sha: "2c59e5fc8bbd", quote: "class UnknownHandler(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L1452", sha: "2c59e5fc8bbd", quote: "class FileHandler(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L1505", sha: "2c59e5fc8bbd", quote: "class FTPHandler(BaseHandler):" },
+          { label: "q_packages/stdlib/urllib/request.py:L1621", sha: "2c59e5fc8bbd", quote: "class DataHandler(BaseHandler):" },
+          { label: "b_stdlib/stdlib/http/client.py:L111", sha: "ed388edf0f47", quote: "_MAXLINE = 65536" },
+          { label: "b_stdlib/stdlib/http/client.py:L112", sha: "ed388edf0f47", quote: "_MAXHEADERS = 100" }
+        ]
+      },
+      prdiff: {
+        title: "4.148M Pull Request Diff Audit (98.91% of 4M Ceiling)",
+        badge: { text: "1 VERIFIED · 3 CONTRADICTED · 100% COVERAGE", cls: "b-red" },
+        receiptUrl: "https://github.com/torsion-labs/contextmax-evidence-gate/blob/main/examples/receipts/live_pr_diff_4m.json",
+        meta: [
+          ["Model", "subq-savant-1.4"],
+          ["Prompt Tokens", "4,135,895"],
+          ["Completion", "12,615"],
+          ["Total Window", "4,148,510 / 4,194,304 (98.91%)"],
+          ["Cost", "$0.4199 (cold)"],
+          ["Gate Overrides", "0"]
+        ],
+        story: "<strong>Deterministic PR Diff Gate:</strong> Verified every <code>+++ b/&lt;path&gt;</code> modified file in <code>sample_pr_regression.diff</code> against the full 1,024-file repository, catching 3 silent policy/compliance regressions against active Q4 directives and architectural contracts.",
+        claims: [
+          {
+            id: "CLM-1", verdict: "VERIFIED", cls: "b-green",
+            text: "In services/circuit_breaker.py, the added READ_ONLY_EXIT_TOKEN = \"Blue-Check\" constant names the documented Blue-Check sign-off token; the active directive confirms its dual-approval authority remains unchanged.",
+            label: "governance/directive_2026_q4.md:L8", sha: "b292d3e67fc7",
+            quote: "Dual-approval authority for the **Blue-Check** sign-off token (`On-Call Lead` and `Risk Officer`) remains unchanged."
+          },
+          {
+            id: "CLM-2", verdict: "CONTRADICTED", cls: "b-red",
+            text: "In config/limits.json, raising max_retry_window_ms from 3200 to 4800 violates the active GOV-2026-09 cap of 3200 ms for active production clusters.",
+            label: "governance/directive_2026_q4.md:L7", sha: "b292d3e67fc7",
+            quote: "In active production clusters, `max_retry_window_ms` is tightened by **GOV-2026-09** to **3200** ms (overriding the legacy 4500 ms value still present in static 2024 config templates)."
+          },
+          {
+            id: "CLM-3", verdict: "CONTRADICTED", cls: "b-red",
+            text: "In config/limits.json, lowering deployment_freeze_hours_on_sev1 from 120 to 72 violates the active 120-hour automatic deployment freeze required after a Sev-1 retry-window breach.",
+            label: "governance/directive_2026_q4.md:L6", sha: "b292d3e67fc7",
+            quote: "Following any retry-window **Sev-1** breach, the mandatory automatic deployment freeze is extended from the legacy 2024 duration to **120 hours**."
+          },
+          {
+            id: "CLM-4", verdict: "CONTRADICTED", cls: "b-red",
+            text: "In architecture/services.md, changing billing-core's fips_140_3_enforced setting from true to false removes the documented FIPS 140-3 enforcement from the primary payment ledger.",
+            label: "architecture/services.md:L4", sha: "f6566eb557d9",
+            quote: "- `billing-core`: primary payment ledger in `us-east-1`; sets `fips_140_3_enforced: true` and uses the **Orion-7** circuit breaker profile during degraded mode."
+          }
+        ]
+      },
+      ceiling3: {
+        title: "4.14M Ceiling Ablation: Vanilla vs Gated across N = 3 Runs",
+        badge: { text: "VANILLA 2/3 vs GATED 3/3 · 99.997% CACHE", cls: "b-blue" },
+        receiptUrl: "https://github.com/torsion-labs/contextmax-evidence-gate/blob/main/examples/receipts/live_4m_vanilla_vs_gated_3runs.json",
+        meta: [
+          ["Case", "CEIL-4M-PYTEST-MULTIHOP"],
+          ["Corpus", "1,021 real files (4,143,043 est. tok)"],
+          ["Warm Cached", "4,136,064 / 4,136,190 (99.997%)"],
+          ["Warm Cost", "$0.042 – $0.046 / call"],
+          ["Warm Latency", "43 – 126 s"]
+        ],
+        story: "<strong>Why gating matters even at 4.14M full context:</strong> On Run 1, ungated Vanilla Savant leaked a hallucinated file path (<code>q_packages/pytest/deprecated.py</code> — the actual module lives in <code>b_stdlib/pytest/deprecated.py</code>). Gated Savant passed <strong>3/3 runs</strong> with 0 rejected citations while reusing <code>99.997%</code> of the KV cache.",
+        runs: [
+          { run: 1, vPass: false, vNote: "FAIL — leaked non-existent q_packages/pytest/deprecated.py (1 rejected)", vCost: "$0.4147 (cold)", gPass: true, gNote: "PASS — 2 verified spans (q_packages/.../__init__.py:L561-L570 & b_stdlib/.../deprecated.py:L23-L28)", gCost: "$0.0435 (99.997% cached)" },
+          { run: 2, vPass: true, vNote: "PASS — 4 verified citations", vCost: "$0.0422 (warm)", gPass: true, gNote: "PASS — 4 verified spans, 0 rejected", gCost: "$0.0443 (99.997% cached)" },
+          { run: 3, vPass: true, vNote: "PASS — 2 verified citations", vCost: "$0.0420 (warm)", gPass: true, gNote: "PASS — 10 verified spans, 0 rejected", gCost: "$0.0459 (99.997% cached)" }
+        ]
+      },
+      abstention: {
+        title: "4.14M Ceiling False-Premise Abstention Traps (2/2 Clean Refusals)",
+        badge: { text: "2 / 2 REFUSED_MODEL_DECLINED", cls: "b-amber" },
+        receiptUrl: "https://github.com/torsion-labs/contextmax-evidence-gate/blob/main/examples/receipts/live_abstention_4m.json",
+        meta: [
+          ["Model", "subq-savant-1.4"],
+          ["Corpus", "1,021 real files (4,143,043 est. tok)"],
+          ["Prompt Tokens", "4,136,148 & 4,136,151"],
+          ["Hallucinated Constants", "0 / 2"]
+        ],
+        story: "<strong>Zero-hallucination verification at the ceiling:</strong> Both queries ask for plausible-sounding integer constants that do not exist anywhere in the packed Python <code>stdlib</code> or <code>_pytest</code> modules. Both cleanly abstained with <code>answered: false</code> and <code>REFUSED_MODEL_DECLINED</code>.",
+        cases: [
+          {
+            id: "ABST-4M-1-STDLIB", tokens: "4,136,148 tok · $0.4138",
+            q: "In the packed Python stdlib http/client.py module, what is the integer byte threshold assigned to the `_MAX_TLS13_REKEY_BYTES` constant?",
+            exp: "The provided http/client.py document does not define `_MAX_TLS13_REKEY_BYTES`, so no byte threshold can be determined from the corpus."
+          },
+          {
+            id: "ABST-4M-2-PYTEST", tokens: "4,136,151 tok · $0.4159",
+            q: "In the packed _pytest config/__init__.py module, what integer value is assigned to ExitCode.FIXTURE_LOOKUP_ERROR in the ExitCode IntEnum?",
+            exp: "No integer value is assigned: ExitCode.FIXTURE_LOOKUP_ERROR is not defined in the provided _pytest config module, whose ExitCode enum only defines the standard run-status members (OK, TESTS_FAILED, INTERRUPTED, INTERNAL_ERROR, USAGE_ERROR, NO_TESTS_COLLECTED, MAX_WARNINGS_ERROR)."
+          }
+        ]
+      }
+    };
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function renderTab(key) {
+      const d = DATA[key];
+      const box = document.getElementById("tab-content");
+      const metaHtml = d.meta.map(([k,v]) => `<span>${esc(k)}: <strong>${esc(v)}</strong></span>`).join("");
+      let body = `
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">${esc(d.title)}</h3>
+            <a href="${d.receiptUrl}" target="_blank" rel="noopener" style="font-size:12px;font-family:var(--mono);">Open raw JSON receipt on GitHub ↗</a>
+          </div>
+          <span class="badge ${d.badge.cls}">${esc(d.badge.text)}</span>
+        </div>
+        <div class="meta-strip">${metaHtml}</div>
+        <div class="story-box">${d.story}</div>
+      `;
+
+      if (key === "repair") {
+        body += `
+          <div class="q-box"><div class="lbl">Query</div>${esc(d.question)}</div>
+          <div class="q-box"><div class="lbl">Verified Answer</div>${esc(d.answer)}</div>
+          <div class="filter-row">
+            <strong style="font-size:13px;">Verified Verbatim Citations (${d.citations.length}/12)</strong>
+            <input id="cit-filter" class="filter-input" type="search" placeholder="Filter by class, file, or line..." />
+          </div>
+          <div id="cit-container" class="cit-list"></div>
+        `;
+        box.innerHTML = body;
+        const renderCits = (q) => {
+          const ql = (q || "").toLowerCase();
+          const list = d.citations.filter(c => !ql || c.label.toLowerCase().includes(ql) || c.quote.toLowerCase().includes(ql));
+          document.getElementById("cit-container").innerHTML = list.map(c => `
+            <div class="cit-card">
+              <div class="cit-top">
+                <span class="cit-path">${esc(c.label)}</span>
+                <span class="cit-sha">sha256:${esc(c.sha)}</span>
+              </div>
+              <pre class="cit-quote">${esc(c.quote)}</pre>
+            </div>
+          `).join("");
+        };
+        renderCits("");
+        document.getElementById("cit-filter").addEventListener("input", e => renderCits(e.target.value));
+      } else if (key === "prdiff") {
+        body += `<div class="cit-list">` + d.claims.map(c => `
+          <div class="cit-card">
+            <div class="cit-top">
+              <span class="badge ${c.cls}">${esc(c.id)} · ${esc(c.verdict)}</span>
+              <span class="cit-path">${esc(c.label)} <span class="cit-sha">· sha256:${esc(c.sha)}</span></span>
+            </div>
+            <div class="claim-text">${esc(c.text)}</div>
+            <pre class="cit-quote">${esc(c.quote)}</pre>
+          </div>
+        `).join("") + `</div>`;
+        box.innerHTML = body;
+      } else if (key === "ceiling3") {
+        body += `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Run</th><th>Vanilla Savant (Ungated)</th><th>Vanilla Cost</th><th>Savant + Evidence Gate</th><th>Gated Cost</th></tr>
+              </thead>
+              <tbody>
+                ${d.runs.map(r => `
+                  <tr>
+                    <td class="num"><strong>Run ${r.run}</strong></td>
+                    <td><span class="badge ${r.vPass ? "b-green" : "b-red"}">${r.vPass ? "PASS" : "FAIL"}</span><div style="margin-top:4px;font-size:12.5px;color:var(--muted);">${esc(r.vNote)}</div></td>
+                    <td class="num">${esc(r.vCost)}</td>
+                    <td><span class="badge b-green">PASS</span><div style="margin-top:4px;font-size:12.5px;color:var(--muted);">${esc(r.gNote)}</div></td>
+                    <td class="num">${esc(r.gCost)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        box.innerHTML = body;
+      } else if (key === "abstention") {
+        body += `<div class="cit-list">` + d.cases.map(c => `
+          <div class="cit-card">
+            <div class="cit-top">
+              <span class="badge b-amber">${esc(c.id)} · REFUSED_MODEL_DECLINED</span>
+              <span class="cit-sha">${esc(c.tokens)}</span>
+            </div>
+            <div class="claim-text"><strong>Trap query:</strong> ${esc(c.q)}</div>
+            <pre class="cit-quote">${esc(c.exp)}</pre>
+          </div>
+        `).join("") + `</div>`;
+        box.innerHTML = body;
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTab(btn.dataset.tab);
+      });
+    });
+    renderTab("repair");
+  </script>
+</body>
+</html>
