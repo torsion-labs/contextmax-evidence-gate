@@ -6,7 +6,7 @@ Deterministic citation, line-span, numeric, and policy-supersession verification
 
 - **Max single-call window measured:** `4,148,510 / 4,194,304` tokens (`98.91%`) on a `1,024`-file PR diff audit ([`live_pr_diff_4m.json`](examples/receipts/live_pr_diff_4m.json)).
 - **Warm KV-cache behavior at `4.14M`:** `4,136,064 / 4,136,190` cached tokens (`99.997%`, `$0.043–$0.046`/call, `70–126 s`) across `N = 3` repeated cross-module `_pytest` queries ([`live_4m_vanilla_vs_gated_3runs.json`](examples/receipts/live_4m_vanilla_vs_gated_3runs.json)).
-- **Multi-run benchmark (`108` live calls, `N = 3` × `12` cases × `3` modes at `652k` tokens):** Fair `Okapi BM25 Top-8 + Savant 1.4` scored **`8.0 / 12` (`[8–8]`)**, ungated `Vanilla Savant 1.4` scored **`11.67 / 12` (`[11–12]`)**, and `Savant 1.4 + Evidence Gate` scored **`12.0 / 12` (`[12–12]`)** ([`live_benchmark_3way_3runs.json`](examples/receipts/live_benchmark_3way_3runs.json)).
+- **Multi-run benchmark (`108` live calls, `N = 3` × `12` cases × `3` modes at `654k` tokens):** Fair `Okapi BM25 Top-8 + Savant 1.4` scored **`8.0 / 12` (`[8–8]`)**, ungated `Vanilla Savant 1.4` scored **`11.67 / 12` (`[11–12]`)**, and `Savant 1.4 + Evidence Gate` scored **`12.0 / 12` (`[12–12]`)** ([`live_benchmark_3way_3runs.json`](examples/receipts/live_benchmark_3way_3runs.json)).
 - **Zero third-party runtime dependencies** (`28` deterministic offline tests passing in CI on Python `3.10`, `3.12`, and `3.13`). Inspired by [`torsion-labs/evidence-gate`](https://github.com/torsion-labs/evidence-gate).
 
 ![ContextMax Evidence Gate — 4.14M Live Studio Demo](docs/studio_4m_demo.gif)
@@ -41,9 +41,9 @@ flowchart TB
 
 Every number below links directly to its committed JSON receipt in [`examples/receipts/`](examples/receipts/), produced by [`examples/run_live_verification_suite.py`](examples/run_live_verification_suite.py) and `contextmax-gate`. Cryptographic corpus manifests for the `Python 3.14.4` runs are committed in [`corpus_manifest_4m.json`](examples/receipts/corpus_manifest_4m.json) and [`corpus_manifest_650k.json`](examples/receipts/corpus_manifest_650k.json).
 
-### 2.1 Multi-Run `3`-Way Benchmark at `652k` Tokens (`N = 3` Runs × `12` Cases × `3` Modes = `108` Live Calls)
+### 2.1 Multi-Run `3`-Way Benchmark at `654k` Tokens (`N = 3` Runs × `12` Cases × `3` Modes = `108` Live Calls)
 
-All three modes run live on **`subq-savant-1.4`** over `178` unique files (`652,410` est. tokens: operational docs, `40` same-domain staging records, and real Python `stdlib`/`pip`/`_pytest` modules) using [`examples/cases_scale_12.json`](examples/cases_scale_12.json) (`8` answerable + `4` false-premise/unanswerable cases; `0` oracle anchor hints). The RAG baseline (`bm25_top8_savant_rag`) uses the exact same `subq-savant-1.4` model, is explicitly allowed to abstain (`answered=false`), and is exempted from chunk-boundary quote-clipping penalties.
+All three modes run live on **`subq-savant-1.4`** over `178` unique files (`653,885` est. tokens: operational docs, `40` same-domain staging records, and real Python `stdlib`/`pip`/`_pytest` modules) using [`examples/cases_scale_12.json`](examples/cases_scale_12.json) (`8` answerable + `4` false-premise/unanswerable cases; `0` oracle anchor hints). The RAG baseline (`bm25_top8_savant_rag`) uses the exact same `subq-savant-1.4` model, is explicitly allowed to abstain (`answered=false`), and is exempted from chunk-boundary quote-clipping penalties.
 
 | Mode (`subq-savant-1.4` across all 3) | Score Mean (`[min–max]`, `σ`) | Mean Cost / 12-Case Run | Mean Latency / Case | Empirical Behavior Across `3` Runs |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ Committed in [`examples/receipts/live_repeatability_and_mcp.json`](examples/rece
 
 We report latency and cost directly rather than hiding them:
 
-- **Interactive single-file Q&A / low-stakes chat:** Use `BM25 / vector RAG` (`~7.8 s`, `$0.0004`/query). At `652k` tokens, `Savant + Gate` is `~39×` more expensive on warm cache (`$0.0156`/query) and `~100×` more expensive on cold cache (`$0.048`/query).
+- **Interactive single-file Q&A / low-stakes chat:** Use `BM25 / vector RAG` (`~7.8 s`, `$0.0004`/query). At `654k` tokens, `Savant + Gate` is `~39×` more expensive on warm cache (`$0.0156`/query) and `~100×` more expensive on cold cache (`$0.048`/query).
 - **Asynchronous high-stakes workflows:** `4.14M` cold prefill takes **`2.3 – 4.5 minutes`** (`$0.41–$0.46`), dropping to **`43 – 126 s`** and **`$0.042–$0.046`** (`~10×` cheaper) on warm KV-cache passes. This profile is designed for **CI Pull Request compliance gates, release audits, postmortem verification, and cross-repository architectural reviews**, where a silent citation or supersession error costs far more than 1–4 minutes and a few cents.
 
 ---

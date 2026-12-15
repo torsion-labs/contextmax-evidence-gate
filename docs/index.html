@@ -297,9 +297,9 @@
     </section>
 
     <section id="benchmark">
-      <h2>2. Multi-Run 3-Way Benchmark (108 Live Calls at 652k Tokens)</h2>
+      <h2>2. Multi-Run 3-Way Benchmark (108 Live Calls at 654k Tokens)</h2>
       <p class="sec-desc">
-        All three modes ran live on <code>subq-savant-1.4</code> over <code>178</code> unique files (<code>652,410</code> est. tokens: operational docs, 40 staging decoys, and real Python <code>stdlib</code>/<code>pip</code>/<code>_pytest</code> modules) across <code>N = 3</code> runs &times; <code>12</code> cases (<code>8</code> answerable + <code>4</code> false-premise traps; <code>0</code> oracle hints).
+        All three modes ran live on <code>subq-savant-1.4</code> over <code>178</code> unique files (<code>653,885</code> est. tokens: operational docs, 40 staging decoys, and real Python <code>stdlib</code>/<code>pip</code>/<code>_pytest</code> modules) across <code>N = 3</code> runs &times; <code>12</code> cases (<code>8</code> answerable + <code>4</code> false-premise traps; <code>0</code> oracle hints).
       </p>
 
       <div class="table-wrap">
@@ -557,10 +557,10 @@ contextmax-gate mcp-server --corpus-dir examples/incident_corpus</code></pre>
         const renderCits = (q) => {
           const ql = (q || "").toLowerCase();
           const list = d.citations.filter(c => !ql || c.label.toLowerCase().includes(ql) || c.quote.toLowerCase().includes(ql));
-          document.getElementById("cit-container").innerHTML = list.map(c => `
+          document.getElementById("cit-container").innerHTML = list.map((c, idx) => `
             <div class="cit-card">
               <div class="cit-top">
-                <span class="cit-path">${esc(c.label)}</span>
+                <span class="cit-path">#${idx + 1} · ${esc(c.label)}</span>
                 <span class="cit-sha">sha256:${esc(c.sha)}</span>
               </div>
               <pre class="cit-quote">${esc(c.quote)}</pre>
