@@ -275,7 +275,7 @@
         <div class="kpi">
           <div class="kpi-label">Ceiling Abstentions &amp; CI</div>
           <div class="kpi-val">2/2 · 28/28</div>
-          <div class="kpi-sub">Clean false-premise refusals at 4.14M · Python 3.10–3.13</div>
+          <div class="kpi-sub">Clean false-premise refusals at 4.14M · Python 3.10, 3.12, 3.13</div>
         </div>
       </div>
     </section>
@@ -388,7 +388,7 @@ contextmax-gate mcp-server --corpus-dir examples/incident_corpus</code></pre>
           <h3 style="margin:0 0 8px;font-size:15px;">When to Use 4M + Gate vs. RAG</h3>
           <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;">
             <li><strong style="color:var(--text);">Interactive single-file Q&amp;A:</strong> Use BM25/vector RAG (<code>~7.8 s</code>, <code>$0.0004/query</code>).</li>
-            <li><strong style="color:var(--text);">High-stakes async workflows:</strong> Cold <code>4.14M</code> prefill takes <code>2.3–4.5 min</code> (<code>$0.41–$0.46</code>), dropping to <code>43–126 s</code> and <code>$0.042–$0.046</code> (<code>~10&times;</code> cheaper) on warm KV-cache passes. Ideal for CI PR compliance gates, postmortem audits, and cross-repo architecture reviews.</li>
+            <li><strong style="color:var(--text);">High-stakes async workflows:</strong> Cold <code>4.14M</code> prefill takes <code>2.3–4.5 min</code> (<code>$0.41–$0.46</code>), dropping to <code>43–126 s</code> and <code>$0.043–$0.046</code> (gated warm; <code>~10&times;</code> cheaper) on warm KV-cache passes. Ideal for CI PR compliance gates, postmortem audits, and cross-repo architecture reviews.</li>
           </ul>
         </div>
         <div class="panel">
@@ -487,7 +487,7 @@ contextmax-gate mcp-server --corpus-dir examples/incident_corpus</code></pre>
           ["Case", "CEIL-4M-PYTEST-MULTIHOP"],
           ["Corpus", "1,021 real files (4,143,043 est. tok)"],
           ["Warm Cached", "4,136,064 / 4,136,190 (99.997%)"],
-          ["Warm Cost", "$0.042 – $0.046 / call"],
+          ["Warm Cost", "$0.043 – $0.046 gated ($0.042 vanilla)"],
           ["Warm Latency", "43 – 126 s"]
         ],
         story: "<strong>Why gating matters even at 4.14M full context:</strong> On Run 1, ungated Vanilla Savant leaked a hallucinated file path (<code>q_packages/pytest/deprecated.py</code> — the actual module lives in <code>b_stdlib/pytest/deprecated.py</code>). Gated Savant passed <strong>3/3 runs</strong> with 0 rejected citations while reusing <code>99.997%</code> of the KV cache.",
