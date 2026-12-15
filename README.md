@@ -1,5 +1,7 @@
 # contextmax-evidence-gate (`v0.5.0`)
 
+**Live Interactive 4.14M Receipt Explorer:** https://torsion-labs.github.io/contextmax-evidence-gate/
+
 Deterministic citation, line-span, numeric, and policy-supersession verification for `4M`-token reasoning on **SubQ Savant (`subq-savant-1.4`)**, with cache-hot self-repair, a PR diff auditor, a stdio MCP server, and a localhost inspection studio.
 
 - **Max single-call window measured:** `4,148,510 / 4,194,304` tokens (`98.91%`) on a `1,024`-file PR diff audit ([`live_pr_diff_4m.json`](examples/receipts/live_pr_diff_4m.json)).
